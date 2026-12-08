@@ -106,6 +106,7 @@ const services = [
     title: "Production Support",
     body: "Location scouting, film permits, production logistics, equipment, crew and drone operations.",
     img: prodSupport,
+    link: "/scouted-images-database",
   },
   {
     n: "04",
@@ -164,8 +165,19 @@ const signature = [
 
 const droneVideos = [
   {
-    id: "PJZ2LxqFs1Q",
+    id: "Pk90q4N7now",
     n: "01",
+    title: "Cornellskop Animal Encounters",
+    location: "Van der Stel Pass · Bot River",
+    region: "Overberg · Wildlife Sanctuary & Film Farm",
+    duration: "3:05",
+    body: "A 118-hectare wildlife sanctuary, working farm, and versatile film location in the scenic Van der Stel Pass Valley with open pastures, dam & jetty backdrops, and rustic farm stays.",
+    thumb: "https://img.youtube.com/vi/Pk90q4N7now/maxresdefault.jpg",
+    youtubeUrl: "https://www.youtube.com/watch?v=Pk90q4N7now",
+  },
+  {
+    id: "PJZ2LxqFs1Q",
+    n: "02",
     title: "Du Kloof Lodge & Bainskloof Pass",
     location: "Du Toitskloof Pass",
     region: "Limietberg Nature Reserve · Paarl & Worcester",
@@ -176,7 +188,7 @@ const droneVideos = [
   },
   {
     id: "a9KmbtJNiNE",
-    n: "02",
+    n: "03",
     title: "Hout Bay From Above",
     location: "Hout Bay Harbour & Sentinel",
     region: "Atlantic Seaboard · Cape Peninsula",
@@ -184,17 +196,6 @@ const droneVideos = [
     body: "Sweeping bird's-eye views across the active fishing harbour, rolling ocean swells, and the towering sentinel cliffs guarding the Atlantic ocean bay.",
     thumb: "https://img.youtube.com/vi/a9KmbtJNiNE/maxresdefault.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=a9KmbtJNiNE",
-  },
-  {
-    id: "9S0nYthsCBc",
-    n: "03",
-    title: "Suikerbossie Pass & Ocean Overlook",
-    location: "Suikerbossie Ridge",
-    region: "Victoria Road · Atlantic Ocean & Chapman's Peak Vista",
-    duration: "1:38",
-    body: "Breathtaking coastal ridge drone cinematography capturing the iconic pass between Camps Bay and Hout Bay with panoramic Atlantic horizons.",
-    thumb: "https://img.youtube.com/vi/9S0nYthsCBc/maxresdefault.jpg",
-    youtubeUrl: "https://www.youtube.com/watch?v=9S0nYthsCBc",
   },
 ];
 
@@ -227,6 +228,12 @@ const testimonials = [
       "The most considered destination team in South Africa. They understand luxury the way it should be understood: personal, discreet, unforgettable.",
     name: "Family Office",
     role: "Zurich",
+  },
+  {
+    quote:
+      "It’s always a pleasure working with Jardin and the team at SALocations. Their support throughout our recent South African television production was outstanding, with clear and open lines of communication from the initial planning stages right through to the completion of our shoot. Jardin went above and beyond to navigate the complexities of securing various filming permits, working to find solutions and ensure our production ran as smoothly as possible. We wouldn’t hesitate to recommend SALocations to other international production teams and look forward to working together again.",
+    name: "David Whitehill",
+    role: "Director, Proud Nomads",
   },
 ];
 
@@ -293,7 +300,7 @@ function Nav() {
             Nomad
           </Link>
           <Link to="/scouted-images-database" className="hover:text-foreground transition">
-            Database
+            House Locations
           </Link>
           <a href="#drone-showcase" className="hover:text-foreground transition">
             Drone Reel
@@ -1196,7 +1203,13 @@ function Testimonials() {
           <span className="eyebrow">In their words</span>
           <span className="h-px w-10 bg-gold" />
         </div>
-        <blockquote className="font-display text-2xl leading-snug md:text-4xl">
+        <blockquote
+          className={`font-display ${
+            t.quote.length > 220
+              ? "text-xl leading-relaxed md:text-2xl"
+              : "text-2xl leading-snug md:text-4xl"
+          }`}
+        >
           <span className="text-gold">“</span>
           {t.quote}
           <span className="text-gold">”</span>
