@@ -195,7 +195,7 @@ function HouseLocationsDatabase() {
             </div>
 
             {/* Compact KPI & Rates Strip */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3">
                 <div className="text-[10px] uppercase tracking-[0.18em] text-stone-500">
                   Represented Houses
@@ -212,20 +212,12 @@ function HouseLocationsDatabase() {
                   {totalVerifiedPhotos}
                 </div>
               </div>
-              <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3">
+              <div className="col-span-2 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 sm:col-span-1">
                 <div className="text-[10px] uppercase tracking-[0.18em] text-stone-500">
-                  Scouting & Recces
+                  Rates
                 </div>
-                <div className="mt-1 text-sm font-medium text-amber-300">
-                  ZAR 5,000 / day
-                </div>
-              </div>
-              <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3">
-                <div className="text-[10px] uppercase tracking-[0.18em] text-stone-500">
-                  Location Management
-                </div>
-                <div className="mt-1 text-sm font-medium text-amber-300">
-                  ZAR 5,500 / day
+                <div className="mt-1 whitespace-nowrap text-sm font-medium text-amber-300">
+                  Location fee: POA
                 </div>
               </div>
             </div>
