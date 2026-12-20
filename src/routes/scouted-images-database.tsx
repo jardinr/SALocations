@@ -23,6 +23,7 @@ const REGIONS = [
   "City Bowl / Table Mountain",
   "Hout Bay / Peninsula",
   "Northern Suburbs / West Coast",
+  "Cape Winelands / Franschhoek",
 ] as const;
 
 const FEATURE_FILTERS = [

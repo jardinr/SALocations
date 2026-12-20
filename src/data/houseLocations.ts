@@ -31,7 +31,8 @@ export interface HouseLocation {
     | "Clifton / Atlantic Seaboard"
     | "City Bowl / Table Mountain"
     | "Hout Bay / Peninsula"
-    | "Northern Suburbs / West Coast";
+    | "Northern Suburbs / West Coast"
+    | "Cape Winelands / Franschhoek";
   style:
     | "Art & Design Residence"
     | "Contemporary Glass & Stone"
@@ -41,7 +42,8 @@ export interface HouseLocation {
     | "Modern Coastal Courtyard Villa"
     | "Modernist White Architectural Villa"
     | "Architectural Forest Stilt Retreat"
-    | "Iconic Mid-Century Modernist Landmark";
+    | "Iconic Mid-Century Modernist Landmark"
+    | "Winelands Lakeview Estate Villa";
   representation: string;
   scope: string;
   summary: string;
@@ -564,6 +566,68 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       { url: "/locations/houses/die-es/12-perforated-wall-courtyard.jpg", caption: "Private sunlit dining patio framed by signature perforated white screen wall", type: "hero", category: "Exterior" },
       { url: "/locations/houses/die-es/13-tech-sculptural-exterior-facade.jpg", caption: "Technical Scout: Sculptural wave roofline, chimney & cantilevered ocean turret", type: "technical", category: "Technical" },
       { url: "/locations/houses/die-es/14-tech-stone-entry-driveway-access.jpg", caption: "Technical Scout: Stone-walled terraced arrival path & upper hillside carport", type: "technical", category: "Technical" },
+    ],
+  },
+  {
+    id: "ermitage-franschhoek",
+    refCode: "SAL-ERM-10",
+    name: "Ermitage Lakeview Villa",
+    suburb: "Franschhoek",
+    region: "Cape Winelands / Franschhoek",
+    style: "Winelands Lakeview Estate Villa",
+    representation: "Private Residence Film & Stills Representation",
+    scope: "Commercial Film & Photography Allowed",
+    summary:
+      "French-Provence inspired lakeview villa nestled within the exclusive Ermitage estate in the heart of Franschhoek's wine valley. Opens directly onto a wrought-iron balcony framing tranquil lake reflections and dramatic Franschhoek mountain peaks, paired with sunlit terracotta open-plan living, a cast-iron wood fireplace, circular navy-velvet dining room, patterned-tile character kitchen, King extra-length suite with freestanding corner spa bathtub, and access to the estate's stone-fountain courtyard pool.",
+    heroImage: "/locations/houses/ermitage-franschhoek/01-hero-lakeview-balcony.jpg",
+    features: [
+      "Mountain Views",
+      "Pool",
+      "Rooftop / Terrace",
+      "Koi Pond / Garden",
+      "Spa Bathroom",
+      "Fireplace",
+      "Lakefront Views",
+      "Winelands Estate",
+    ],
+    rooms: [
+      "Wrought-iron lakeview balcony bar framing tranquil lake & Franschhoek peaks",
+      "French-inspired Ermitage estate courtyard pool with tiered stone fountain",
+      "Open-plan terracotta-floor living lounge with cast-iron wood fireplace",
+      "Circular glass dining room with navy velvet chairs & crystal chandelier",
+      "Terracotta-floor character kitchen with patterned splashback & gas range",
+      "Lakeview King extra-length master suite with French doors & floor mirror",
+      "In-suite freestanding corner spa bathtub beside terrace doors",
+      "Private cobbled estate arrival court, garage parking & lavender-lined lane",
+    ],
+    specs: {
+      bedrooms: "1 King Extra-Length Suite + 1.5 Baths + Sunroom & Workspace",
+      parking: "Free private on-premises parking garage + Ermitage estate guest bays",
+      access: "Ermitage estate gated entry & keypad self-check-in; level courtyard & pool access",
+      lighting: "Bright natural Franschhoek Valley daylight streaming through full-length lakeview doors & sunroom glazing",
+      crewSuitability: "Ideal for luxury travel/wine commercials, intimate fashion stills, romantic lifestyle shoots & boutique small crews",
+      specialNotes: "Commercial photography & commercial filming explicitly permitted; estate quiet hours (23:00–07:00) and prior written booking approval apply.",
+    },
+    photos: [
+      { url: "/locations/houses/ermitage-franschhoek/01-hero-lakeview-balcony.jpg", caption: "Hero vista: Wrought-iron balcony bar overlooking tranquil lake & Franschhoek mountain peaks", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/ermitage-franschhoek/02-estate-fountain-pool.jpg", caption: "French-inspired Ermitage estate courtyard pool with tiered stone fountain & mountain backdrop", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/ermitage-franschhoek/03-poolside-lounger-terrace.jpg", caption: "Sunlit poolside lounger deck & umbrellas beneath Franschhoek peaks", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/ermitage-franschhoek/04-panoramic-balcony-doors.jpg", caption: "Symmetrical open French doors framing lake reflections & valley vineyards", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/ermitage-franschhoek/05-upper-bistro-balcony.jpg", caption: "Private upper wrought-iron bistro balcony with lake & mountain panorama", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/ermitage-franschhoek/06-lakeview-fireplace-lounge.jpg", caption: "Open-plan terracotta lounge with cast-iron wood fireplace opening to lakeview balcony", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/ermitage-franschhoek/07-sunlit-living-sofa-balcony.jpg", caption: "Bright coastal-toned living hall with sectional sofa & full-width balcony glazing", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/ermitage-franschhoek/08-living-bar-table-vista.jpg", caption: "Indoor-outdoor lakeview bar table & lounge framing mountain silhouettes", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/ermitage-franschhoek/09-blue-velvet-dining-room.jpg", caption: "Circular glass dining room with navy velvet armchairs & crystal chandelier", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/ermitage-franschhoek/10-dining-hall-bistro-overview.jpg", caption: "Open-plan dining & wrought-iron bistro nook with tiled French entrance", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/ermitage-franschhoek/11-terracotta-tiled-kitchen.jpg", caption: "Terracotta-floor character kitchen with patterned splashback, gas range & open dining flow", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/ermitage-franschhoek/12-bistro-nook-kitchen-view.jpg", caption: "Wrought-iron coffee & workspace nook looking through to open kitchen", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/ermitage-franschhoek/13-lakeview-king-master-suite.jpg", caption: "Lake-and-mountain-view King master suite with French doors, floor mirror & velvet sofa", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/ermitage-franschhoek/14-king-suite-bedroom-angle.jpg", caption: "Serene tufted King extra-length bed suite with sheer drapes & woven rug", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/ermitage-franschhoek/15-in-suite-corner-spa-bath.jpg", caption: "In-suite freestanding corner spa bathtub positioned beside lakeview terrace doors", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/ermitage-franschhoek/16-double-vanity-marble-bath.jpg", caption: "Full marble double-vanity bathroom with glass walk-in shower & terracotta tiles", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/ermitage-franschhoek/17-cobalt-guest-powder-room.jpg", caption: "Bold cobalt-blue guest powder room with patterned geometric splashback", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/ermitage-franschhoek/18-tech-estate-fountain-arrival.jpg", caption: "Technical Scout: Ermitage estate cobbled arrival court, fountain & white gabled villa facade", type: "technical", category: "Technical" },
+      { url: "/locations/houses/ermitage-franschhoek/19-tech-estate-lane-access.jpg", caption: "Technical Scout: Gated lavender-lined estate lane for crew & vehicle access", type: "technical", category: "Technical" },
     ],
   },
 ];
