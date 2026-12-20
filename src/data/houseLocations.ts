@@ -628,6 +628,10 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       { url: "/locations/houses/ermitage-franschhoek/17-cobalt-guest-powder-room.jpg", caption: "Bold cobalt-blue guest powder room with patterned geometric splashback", type: "hero", category: "Bathrooms" },
       { url: "/locations/houses/ermitage-franschhoek/18-tech-estate-fountain-arrival.jpg", caption: "Technical Scout: Ermitage estate cobbled arrival court, fountain & white gabled villa facade", type: "technical", category: "Technical" },
       { url: "/locations/houses/ermitage-franschhoek/19-tech-estate-lane-access.jpg", caption: "Technical Scout: Gated lavender-lined estate lane for crew & vehicle access", type: "technical", category: "Technical" },
+      { url: "/locations/houses/ermitage-franschhoek/20-unit12-vine-draped-facade.jpg", caption: "Vine-draped gabled Villa 12 entrance, terracotta steps & pergola carport", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/ermitage-franschhoek/21-estate-cobbled-mountain-lane.jpg", caption: "Cobbled Ermitage estate street lined with wildflower beds, lavender & Franschhoek peaks", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/ermitage-franschhoek/22-estate-fountain-courtyard-roundabout.jpg", caption: "Olive-framed estate courtyard roundabout with tiered stone fountain & timber pergola", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/ermitage-franschhoek/23-tech-estate-street-approach.jpg", caption: "Technical Scout: Wide cobbled estate lane & villa frontage for smooth vehicle staging", type: "technical", category: "Technical" },
     ],
   },
 ];
