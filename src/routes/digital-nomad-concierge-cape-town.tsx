@@ -10,26 +10,152 @@ import { Home, PlaneLanding, Wifi, Laptop, Car, Wrench, MapPin, Coffee, Camera, 
 export const Route = createFileRoute("/digital-nomad-concierge-cape-town")({
   head: () => ({
     meta: [
-      { title: "Digital Nomad Concierge Cape Town | SALocations" },
+      {
+        title:
+          "Digital Nomad & Creator Concierge Cape Town | Bespoke Experiences for Influencers, YouTubers & Nomads | SALocations",
+      },
       {
         name: "description",
         content:
-          "A premium concierge service for remote workers, entrepreneurs, creators and freelancers settling into Cape Town. Accommodation, workspace setup, local support, transport, safety and trusted contacts.",
+          "Cape Town's premier luxury concierge for digital nomads, YouTubers, Instagram influencers, and remote entrepreneurs. Bespoke creator villas, film & drone location permits, Starlink workspaces, VIP chauffeur, and curated African experiences.",
+      },
+      {
+        name: "keywords",
+        content:
+          "digital nomad concierge cape town, cape town influencer concierge, youtube creator villa cape town, instagram photoshoot locations cape town, bespoke cape town experience, content creator retreat south africa, film permit cape town drone, luxury remote work cape town, jardin roestorff, sa locations",
       },
       {
         property: "og:title",
-        content: "Digital Nomad Concierge Cape Town | SALocations",
+        content:
+          "Digital Nomad & Creator Concierge Cape Town | Bespoke Experiences for YouTubers & IG Personalities",
       },
       {
         property: "og:description",
         content:
-          "Settle into Cape Town quickly, safely and stress-free. Your local concierge for accommodation, workspaces, transport, safety and trusted contacts.",
+          "Bespoke creator villas, cinematic shoot locations, drone permits, and 24/7 concierge for digital nomads, YouTubers, and social media influencers in Cape Town.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/digital-nomad-concierge-cape-town" },
+      { property: "og:url", content: "https://salocations.com/digital-nomad-concierge-cape-town" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content:
+          "Digital Nomad & Influencer Concierge Cape Town | Bespoke Experiences for Creators",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Bespoke creator villas, film & drone location permits, Starlink workspaces, and VIP concierge for YouTubers and digital nomads in Cape Town.",
+      },
     ],
-    links: [{ rel: "canonical", href: "/digital-nomad-concierge-cape-town" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://salocations.com/digital-nomad-concierge-cape-town",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": "https://salocations.com/digital-nomad-concierge-cape-town#service",
+              "name": "Digital Nomad & Creator Concierge Cape Town",
+              "serviceType": "Bespoke Concierge & Production Location Scouting",
+              "provider": {
+                "@type": "Organization",
+                "@id": "https://salocations.com/#organization",
+                "name": "SALocations",
+                "url": "https://salocations.com/",
+                "telephone": "+27-73-492-1998",
+                "email": "jardin@salocations.com"
+              },
+              "areaServed": {
+                "@type": "City",
+                "name": "Cape Town",
+                "containedInPlace": {
+                  "@type": "AdministrativeArea",
+                  "name": "Western Cape",
+                  "addressCountry": "ZA"
+                }
+              },
+              "description": "Bespoke relocation, accommodation scouting, filming permits, creator workspace setup, and luxury lifestyle concierge for digital nomads, YouTubers, and Instagram influencers visiting Cape Town.",
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Bespoke Creator & Nomad Services",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Aesthetic Creator Villas & Workspace Setup",
+                      "description": "Solar-backed, high-speed Starlink/fiber villas in Camps Bay, Clifton, and Llandudno optimized for remote work and 4K content creation."
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Cinematic Location Scouting & Drone Permitting",
+                      "description": "City of Cape Town and SANParks filming permits, commercial drone flight clearances, and scouted cinematic backdrops."
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Service",
+                      "name": "Bespoke VIP Curated Experiences",
+                      "description": "Private helicopter wine tours in Franschhoek, marine big 5 charters, luxury chauffeur services, and exclusive lifestyle bookings."
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://salocations.com/digital-nomad-concierge-cape-town#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What bespoke experiences does SA Locations provide for YouTubers, Instagram influencers, and digital nomads in Cape Town?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "SA Locations delivers end-to-end bespoke concierge experiences for creators and digital nomads. This includes private architectural villas with uninterrupted solar power and Starlink fiber, commercial drone and filming permits for Chapman's Peak and Camps Bay, private helicopter transfers to Franschhoek wine estates, RED/Sony camera gear rental liaisons, and private chauffeur transport."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can SA Locations secure drone flight permits and commercial filming locations in Cape Town?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Drawing on over 20 years of commercial film location scouting in South Africa, SA Locations handles all municipal clearances with Film Cape Town and SANParks (Table Mountain National Park), ensuring creators can legally shoot high-production YouTube videos, brand campaigns, and Instagram reels."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What accommodations are available for content creators requiring reliable power and high-speed internet?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "We curate and inspect luxury ocean-view villas and designer apartments equipped with solar inverters and battery backup systems, ensuring zero downtime from South African load-shedding, alongside dedicated high-speed fiber or Starlink connections with minimum 100+ Mbps upload speeds."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who is the lead concierge for digital nomads and influencers in Cape Town?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "All concierge enquiries and bespoke itineraries are personally overseen by Jardin Roestorff, founder of SA Locations and veteran film location specialist (+27 73 492 1998 / jardin@salocations.com)."
+                  }
+                }
+              ]
+            }
+          ]
+        })
+      }
+    ]
   }),
   component: DigitalNomadPage,
 });
@@ -48,28 +174,89 @@ import imgCat11 from "@/assets/dn_cat_11.jpg";
 import imgCat12 from "@/assets/dn_cat_12.jpg";
 
 const services = [
-  { image: imgCat1, title: "Accommodation sourcing", body: "Shortlist, inspect and secure apartments, villas or boutique stays in neighbourhoods that suit your work style and lifestyle." },
-  { image: imgCat2, title: "Airport meet & greet", body: "A warm welcome on arrival, private transfer to your accommodation and a quick orientation to get you settled." },
-  { image: imgCat3, title: "SIM card & Wi-Fi setup", body: "Connected before you leave the airport. Backup connectivity, mobile data plans and home Wi-Fi sorted." },
-  { image: imgCat4, title: "Home office & workspace setup", body: "Ergonomic furniture, monitors, lighting, power solutions and desk placement with a view." },
-  { image: imgCat5, title: "Car hire & local transport", body: "Reliable vehicle rental, driver services, parking solutions and transport advice for your stay." },
-  { image: imgCat6, title: "Property maintenance coordination", body: "A single point of contact for repairs, cleaning, gardening, security checks and any household issues." },
-  { image: imgCat7, title: "Local recommendations & hidden gems", body: "Curated suggestions for restaurants, gyms, hikes, beaches, shops and experiences away from the tourist trail." },
-  { image: imgCat8, title: "Coworking spaces & cafÃ©s", body: "Introductions to the best coworking venues, laptop-friendly cafÃ©s and private meeting rooms." },
-  { image: imgCat9, title: "Photography & content locations", body: "Scout cinematic backdrops, permits, drone-friendly locations and crew support for creators." },
-  { image: imgCat10, title: "Weekend adventures & day trips", body: "Private winelands tours, safaris, coastal drives, hiking, marine experiences and adventure planning." },
-  { image: imgCat11, title: "Trusted local contacts & introductions", body: "Connect with accountants, lawyers, creatives, wellness practitioners, fixers and business networks." },
-  { image: imgCat12, title: "Safety advice & on-the-ground support", body: "Neighbourhood guidance, secure transport, emergency contacts and reliable support throughout your stay." },
+  {
+    icon: <Home className="w-6 h-6 text-gold" />,
+    image: imgCat1,
+    title: "Aesthetic accommodation sourcing",
+    body: "Shortlist, inspect and secure architectural villas, luxury penthouses, or character retreats with uninterrupted solar power, high-speed fiber, and cinematic views.",
+  },
+  {
+    icon: <PlaneLanding className="w-6 h-6 text-gold" />,
+    image: imgCat2,
+    title: "VIP airport meet & chauffeur",
+    body: "Discreet tarmac or arrivals greeting, private luxury Mercedes V-Class transfer, baggage handling, and an immediate local orientation to get you settled.",
+  },
+  {
+    icon: <Wifi className="w-6 h-6 text-gold" />,
+    image: imgCat3,
+    title: "SIM card, eSIM & Starlink connectivity",
+    body: "Active mobile data before leaving arrivals. High-speed home fiber verified, backup Wi-Fi routers, and Starlink setups for live streaming and 4K uploads.",
+  },
+  {
+    icon: <Laptop className="w-6 h-6 text-gold" />,
+    image: imgCat4,
+    title: "Content studio & home office setup",
+    body: "Dual-monitor ergonomic workspaces, ring lights, softboxes, power backup stations, and studio desk arrangements framed against Table Mountain or ocean sunsets.",
+  },
+  {
+    icon: <Car className="w-6 h-6 text-gold" />,
+    image: imgCat5,
+    title: "Private transport & luxury car hire",
+    body: "Convertibles, 4x4 Defenders, luxury SUVs, or dedicated personal chauffeurs on standby for scenic drives, late-night dinners, and shoot locations.",
+  },
+  {
+    icon: <Wrench className="w-6 h-6 text-gold" />,
+    image: imgCat6,
+    title: "Property & lifestyle coordination",
+    body: "A dedicated point of contact for private chefs, villa housekeeping, pool maintenance, grocery provisioning, and high-security checks.",
+  },
+  {
+    icon: <Coffee className="w-6 h-6 text-gold" />,
+    image: imgCat7,
+    title: "Curated lifestyle & hidden spots",
+    body: "Insider access to Cape Town's most photogenic cafés, private supper clubs, wellness spas, secret tidal pools, and unlisted sunset vantage points.",
+  },
+  {
+    icon: <MapPin className="w-6 h-6 text-gold" />,
+    image: imgCat8,
+    title: "Coworking spaces & creator lounges",
+    body: "Memberships and day passes to premier Cape Town coworking clubs, private executive boardrooms, and sound-insulated podcast recording studios.",
+  },
+  {
+    icon: <Camera className="w-6 h-6 text-gold" />,
+    image: imgCat9,
+    title: "Cinematic locations & drone permits",
+    body: "Scout iconic filming backdrops across Chapman's Peak, Camps Bay, and Clifton. Municipal permit clearance with Film Cape Town and SANParks for YT/IG creators.",
+  },
+  {
+    icon: <Compass className="w-6 h-6 text-gold" />,
+    image: imgCat10,
+    title: "Bespoke adventures & VIP experiences",
+    body: "Private Franschhoek helicopter wine tastings, private yacht charters to Clifton 4th, marine Big 5 safaris, paragliding off Signal Hill, and scenic coastal road rallies.",
+  },
+  {
+    icon: <Users className="w-6 h-6 text-gold" />,
+    image: imgCat11,
+    title: "Trusted local network & crew introductions",
+    body: "Connect with accredited local drone operators, video editors, camera assistants, PR fixers, local brand managers, and verified legal/tax advisers.",
+  },
+  {
+    icon: <ShieldCheck className="w-6 h-6 text-gold" />,
+    image: imgCat12,
+    title: "Safety guidance & 24/7 on-call support",
+    body: "Neighbourhood intelligence, secure routes, vetted transport, emergency medical liaisons, and 24/7 WhatsApp concierge access directly with Jardin Roestorff.",
+  },
 ];
+
 const forWhom = [
-  "Digital nomads",
-  "Remote employees",
-  "Startup founders",
-  "YouTubers & creators",
-  "Freelancers",
-  "Entrepreneurs",
-  "Content teams",
-  "Online coaches & consultants",
+  "Digital nomads & remote founders",
+  "YouTubers & travel vloggers",
+  "Instagram & TikTok creators",
+  "Social media influencers & models",
+  "Podcast hosts & media entrepreneurs",
+  "Creative directors & film crews",
+  "Tech startup executives",
+  "VIP personalities seeking discreet luxury",
 ];
 
 const process = [
@@ -97,9 +284,11 @@ function DigitalNomadPage() {
       <Hero />
       <Intro />
       <Services />
+      <BespokeCreatorShowcase />
       <ForWhom />
       <Process />
       <WhySAL />
+      <CreatorFAQ />
       <Pricing />
       <CTA />
       <Contact />
@@ -180,7 +369,7 @@ function Hero() {
         <div className="max-w-4xl fade-up">
           <div className="mb-6 flex items-center gap-4">
             <span className="h-px w-16 bg-gold" />
-            <span className="eyebrow">Cape Town Ã‚Â· Remote Work Concierge</span>
+            <span className="eyebrow">Cape Town · Remote Work, Influencer & Creator Concierge</span>
           </div>
           <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-[6.5rem]">
             Digital Nomad
@@ -188,8 +377,7 @@ function Hero() {
             <em className="not-italic text-gold">Concierge Cape Town.</em>
           </h1>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Settle into Cape Town quickly, safely and stress-free. Your local partner for
-            accommodation, workspaces, transport, safety and authentic local life.
+            Settle into Cape Town with total confidence. Curated for remote entrepreneurs, YouTubers, Instagram personalities, and digital nomads seeking bespoke villas, cinematic filming backdrops, and seamless VIP logistics.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
@@ -764,6 +952,137 @@ function Contact() {
             {sent ? "Opening your mailÃ¢â‚¬Â¦" : "Send Enquiry Ã¢â€ â€™"}
           </button>
         </form>
+      </div>
+    </section>
+  );
+}
+
+
+function BespokeCreatorShowcase() {
+  const showcases = [
+    {
+      badge: "YouTube & Vlog Production",
+      title: "Creator Villas with Studio Lighting & Backup Power",
+      description:
+        "High-aesthetic oceanfront villas in Camps Bay, Clifton, and Llandudno. Pre-equipped with uninterrupted solar/inverter electricity (zero load-shedding downtime), symmetric 100+ Mbps fiber and Starlink backup, floor-to-ceiling Atlantic views, and natural architectural lighting for premium 4K vlog production.",
+      perks: ["Zero load-shedding downtime", "Starlink & fiber verified", "Multi-angle architectural framing"],
+    },
+    {
+      badge: "Instagram & Brand Campaigns",
+      title: "Cinematic Locations & Drone Flight Permitting",
+      description:
+        "Tap into 20+ years of film industry scouted inventory. We handle commercial film permits and drone clearances across Chapman's Peak Drive, secluded tidal pools, private Winelands estates, and iconic mountain passes, ensuring legal, stress-free shoots for your brand partnerships.",
+      perks: ["Film Cape Town & SANParks clearance", "Chapman's Peak cliffside tracking", "Private vineyard access"],
+    },
+    {
+      badge: "Bespoke VIP Concierge",
+      title: "Discreet Chauffeur, Aviation & Lifestyle Access",
+      description:
+        "Experience Cape Town at the highest tier. Private Mercedes V-Class chauffeur service, helicopter transfers from the V&A Waterfront to Franschhoek, private luxury catamaran sunset charters to Clifton 4th, and direct on-call WhatsApp concierge support with Jardin Roestorff.",
+      perks: ["Private V-Class chauffeur", "Helicopter vineyard charters", "24/7 personal WhatsApp liaison"],
+    },
+  ];
+
+  return (
+    <section className="relative border-t border-border bg-surface py-28 md:py-40">
+      <div className="mx-auto max-w-[1600px] px-6 md:px-12">
+        <div className="mb-20">
+          <div className="mb-6 flex items-center gap-4">
+            <span className="h-px w-10 bg-gold" />
+            <span className="eyebrow">Bespoke Creator Experiences</span>
+          </div>
+          <h2 className="font-display text-4xl leading-tight md:text-6xl max-w-4xl">
+            Engineered for YouTubers, Influencers &amp; High-Profile Nomads.
+          </h2>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            Cape Town is the global capital for visual content. We provide the physical spaces,
+            legal permissions, high-production logistics, and private lifestyle access you need to produce
+            world-class work.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          {showcases.map((card) => (
+            <div
+              key={card.title}
+              className="flex flex-col justify-between border border-border bg-background p-8 md:p-10 transition duration-300 hover:border-gold/60"
+            >
+              <div>
+                <span className="inline-block border border-gold/40 px-3 py-1 text-[10px] tracking-[0.25em] uppercase text-gold font-mono mb-6">
+                  {card.badge}
+                </span>
+                <h3 className="font-display text-2xl leading-snug text-foreground md:text-3xl mb-4">
+                  {card.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground mb-8">
+                  {card.description}
+                </p>
+              </div>
+              <ul className="space-y-3 border-t border-border pt-6 text-xs text-foreground font-mono">
+                {card.perks.map((perk) => (
+                  <li key={perk} className="flex items-center gap-3">
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                    <span>{perk}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CreatorFAQ() {
+  const faqs = [
+    {
+      q: "What bespoke experiences do you curate for YouTubers and Instagram influencers?",
+      a: "We curate custom high-production stays combining luxury architectural villas (with solar and Starlink), drone and filming permits for iconic Cape Town landmarks, private helicopter wine tours in Franschhoek, luxury catamaran charters, and private chauffeur transport in Mercedes V-Class vehicles.",
+    },
+    {
+      q: "Can you assist with commercial drone permits and film permits in Cape Town?",
+      a: "Yes. Leveraging our 20+ years of film industry location scouting and production management in South Africa, we handle all municipal clearances with Film Cape Town and SANParks (Table Mountain National Park) for drone flying, commercial brand shoots, and YouTube content.",
+    },
+    {
+      q: "How do you guarantee reliable power and high-speed internet during load-shedding?",
+      a: "Every villa and apartment we recommend is personally inspected and pre-screened for battery inverter or solar power systems to ensure zero power interruption, alongside symmetric high-speed fiber or verified Starlink setups with 100+ Mbps upload speeds for effortless 4K streaming and file transfers.",
+    },
+    {
+      q: "Can you provide local camera crew, sound operators, or drone pilots?",
+      a: "Yes. Through our film production division (SA Locations), we connect you directly with vetted local camera operators (RED/Sony FX systems), certified drone pilots, gimbal techs, and video editors based in Cape Town.",
+    },
+    {
+      q: "How does the concierge onboarding process work before I land?",
+      a: "You share your dates, work requirements, equipment needs, and lifestyle preferences. We curate a personalized shortlist of villas, transport, and custom experiences, and coordinate your private airport greeting and setup so you hit the ground running.",
+    },
+  ];
+
+  return (
+    <section className="relative border-t border-border bg-background py-28 md:py-40">
+      <div className="mx-auto max-w-[1600px] px-6 md:px-12">
+        <div className="mb-16">
+          <div className="mb-6 flex items-center gap-4">
+            <span className="h-px w-10 bg-gold" />
+            <span className="eyebrow">Frequently Asked Questions</span>
+          </div>
+          <h2 className="font-display text-4xl leading-tight md:text-5xl max-w-3xl">
+            Everything you need to know about working and creating in Cape Town.
+          </h2>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2 max-w-5xl">
+          {faqs.map((faq, i) => (
+            <div key={i} className="border border-border bg-surface p-8">
+              <h3 className="font-display text-xl leading-snug text-foreground mb-3">
+                {faq.q}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {faq.a}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

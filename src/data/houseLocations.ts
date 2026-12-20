@@ -1,7 +1,25 @@
+export type PhotoCategory =
+  | "Exterior"
+  | "Living areas"
+  | "Kitchen"
+  | "Bedrooms"
+  | "Bathrooms"
+  | "Technical";
+
+export const PHOTO_CATEGORIES: readonly PhotoCategory[] = [
+  "Exterior",
+  "Living areas",
+  "Kitchen",
+  "Bedrooms",
+  "Bathrooms",
+  "Technical",
+] as const;
+
 export interface HousePhoto {
   url: string;
   caption: string;
   type: "hero" | "technical";
+  category: PhotoCategory;
 }
 
 export interface HouseLocation {
@@ -84,22 +102,22 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       specialNotes: "Bespoke Fine Art Protection Protocol & prior written owner approval apply to all shoots.",
     },
     photos: [
-      { url: "/locations/houses/house-of-karuna/06-ocean-terrace.jpg", caption: "Ocean-facing dining terrace overlooking Clifton & Atlantic horizon", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/01-facade-entry.jpg", caption: "Architectural street facade with iconic red peace-hand sculpture", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/02-pool-deck.jpg", caption: "Pool terrace & rear architectural elevation", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/03-firepit-garden.jpg", caption: "Sunlit rear garden, pergola lounge & sunken firepit", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/04-main-lounge.jpg", caption: "Main entrance gallery framing ocean views", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/05-dining-art-gallery.jpg", caption: "Collector dining hall with contemporary fine art & glass doors", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/07-twelve-apostles-view.jpg", caption: "Elevated Atlantic & Clifton coastline panorama", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/08-graffiti-art-bar.jpg", caption: "Custom graffiti art bar & disco-ball ceiling feature", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/09-collage-bedroom-suite.jpg", caption: "Editorial collage bedroom suite with ocean glimpse", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/10-chesterfield-clock-lounge.jpg", caption: "Chesterfield character lounge with oversized feature clock", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/11-penthouse-lounge.jpg", caption: "Penthouse glass-and-steel pavilion lounge", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/12-suspended-bed-suite.jpg", caption: "Penthouse suspended-bed master suite", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/13-rooftop-phoenix-mural.jpg", caption: "Rooftop deck with phoenix mural & ocean sunset aspect", type: "hero" },
-      { url: "/locations/houses/house-of-karuna/14-tech-dark-cinema-room.jpg", caption: "Technical Scout: Dark cinema / TV media room (blackout-friendly)", type: "technical" },
-      { url: "/locations/houses/house-of-karuna/15-tech-hmu-flatlet.jpg", caption: "Technical Scout: Self-contained flatlet ideal for HMU / wardrobe / green room", type: "technical" },
-      { url: "/locations/houses/house-of-karuna/16-tech-clifton-rd-access.jpg", caption: "Technical Scout: Clifton Road driveway, street width & load-in access", type: "technical" },
+      { url: "/locations/houses/house-of-karuna/06-ocean-terrace.jpg", caption: "Ocean-facing dining terrace overlooking Clifton & Atlantic horizon", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/house-of-karuna/01-facade-entry.jpg", caption: "Architectural street facade with iconic red peace-hand sculpture", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/house-of-karuna/02-pool-deck.jpg", caption: "Pool terrace & rear architectural elevation", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/house-of-karuna/03-firepit-garden.jpg", caption: "Sunlit rear garden, pergola lounge & sunken firepit", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/house-of-karuna/04-main-lounge.jpg", caption: "Main entrance gallery framing ocean views", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/house-of-karuna/05-dining-art-gallery.jpg", caption: "Collector dining hall with contemporary fine art & glass doors", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/house-of-karuna/07-twelve-apostles-view.jpg", caption: "Elevated Atlantic & Clifton coastline panorama", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/house-of-karuna/08-graffiti-art-bar.jpg", caption: "Custom graffiti art bar & disco-ball ceiling feature", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/house-of-karuna/09-collage-bedroom-suite.jpg", caption: "Editorial collage bedroom suite with ocean glimpse", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/house-of-karuna/10-chesterfield-clock-lounge.jpg", caption: "Chesterfield character lounge with oversized feature clock", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/house-of-karuna/11-penthouse-lounge.jpg", caption: "Penthouse glass-and-steel pavilion lounge", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/house-of-karuna/12-suspended-bed-suite.jpg", caption: "Penthouse suspended-bed master suite", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/house-of-karuna/13-rooftop-phoenix-mural.jpg", caption: "Rooftop deck with phoenix mural & ocean sunset aspect", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/house-of-karuna/14-tech-dark-cinema-room.jpg", caption: "Technical Scout: Dark cinema / TV media room (blackout-friendly)", type: "technical", category: "Technical" },
+      { url: "/locations/houses/house-of-karuna/15-tech-hmu-flatlet.jpg", caption: "Technical Scout: Self-contained flatlet ideal for HMU / wardrobe / green room", type: "technical", category: "Technical" },
+      { url: "/locations/houses/house-of-karuna/16-tech-clifton-rd-access.jpg", caption: "Technical Scout: Clifton Road driveway, street width & load-in access", type: "technical", category: "Technical" },
     ],
   },
   {
@@ -142,20 +160,20 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       specialNotes: "Quiet, private Hout Bay hillside setting with clean modern architectural backdrops.",
     },
     photos: [
-      { url: "/locations/houses/oliver-residence/01-hero-villa-pool-mountains.jpg", caption: "Hero elevation: Double-volume glass villa, lap pool & Hout Bay pines", type: "hero" },
-      { url: "/locations/houses/oliver-residence/02-architectural-facade-driveway.jpg", caption: "Black-clad & stone facade with wide private crew driveway", type: "technical" },
-      { url: "/locations/houses/oliver-residence/03-stone-clad-entry-garage.jpg", caption: "Sandstone architectural entry & double garage load-in zone", type: "technical" },
-      { url: "/locations/houses/oliver-residence/04-double-volume-glass-lounge.jpg", caption: "Soaring double-volume glass lounge with mountain outlook", type: "hero" },
-      { url: "/locations/houses/oliver-residence/05-open-plan-living-view.jpg", caption: "Open-plan living room with oak floors & seamless deck sliders", type: "hero" },
-      { url: "/locations/houses/oliver-residence/06-oak-floor-gallery-lounge.jpg", caption: "Clean contemporary interior sightlines & natural light", type: "hero" },
-      { url: "/locations/houses/oliver-residence/07-fluted-oak-kitchen.jpg", caption: "Designer fluted-oak kitchen island & integrated cabinetry", type: "hero" },
-      { url: "/locations/houses/oliver-residence/08-lap-pool-timber-deck.jpg", caption: "Turquoise lap pool & wide timber entertainment deck", type: "hero" },
-      { url: "/locations/houses/oliver-residence/09-pool-mountain-backdrop.jpg", caption: "Poolside lounger vista framed by Hout Bay peaks", type: "hero" },
-      { url: "/locations/houses/oliver-residence/10-covered-veranda-dining.jpg", caption: "Deep covered outdoor dining veranda & manicured lawn", type: "hero" },
-      { url: "/locations/houses/oliver-residence/11-luxury-spa-bathroom.jpg", caption: "Spa bathroom with freestanding tub, fluted-oak vanity & forest window", type: "hero" },
-      { url: "/locations/houses/oliver-residence/12-primary-bedroom-suite.jpg", caption: "Serene primary bedroom suite with hillside tree canopy", type: "hero" },
-      { url: "/locations/houses/oliver-residence/13-panoramic-mountain-nook.jpg", caption: "Upper-level corner glass lounge overlooking Hout Bay valley", type: "hero" },
-      { url: "/locations/houses/oliver-residence/14-olive-study-prod-office.jpg", caption: "Olive-green study — ideal as production office or character set", type: "technical" },
+      { url: "/locations/houses/oliver-residence/01-hero-villa-pool-mountains.jpg", caption: "Hero elevation: Double-volume glass villa, lap pool & Hout Bay pines", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/oliver-residence/02-architectural-facade-driveway.jpg", caption: "Black-clad & stone facade with wide private crew driveway", type: "technical", category: "Technical" },
+      { url: "/locations/houses/oliver-residence/03-stone-clad-entry-garage.jpg", caption: "Sandstone architectural entry & double garage load-in zone", type: "technical", category: "Technical" },
+      { url: "/locations/houses/oliver-residence/04-double-volume-glass-lounge.jpg", caption: "Soaring double-volume glass lounge with mountain outlook", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/oliver-residence/05-open-plan-living-view.jpg", caption: "Open-plan living room with oak floors & seamless deck sliders", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/oliver-residence/06-oak-floor-gallery-lounge.jpg", caption: "Clean contemporary interior sightlines & natural light", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/oliver-residence/07-fluted-oak-kitchen.jpg", caption: "Designer fluted-oak kitchen island & integrated cabinetry", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/oliver-residence/08-lap-pool-timber-deck.jpg", caption: "Turquoise lap pool & wide timber entertainment deck", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/oliver-residence/09-pool-mountain-backdrop.jpg", caption: "Poolside lounger vista framed by Hout Bay peaks", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/oliver-residence/10-covered-veranda-dining.jpg", caption: "Deep covered outdoor dining veranda & manicured lawn", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/oliver-residence/11-luxury-spa-bathroom.jpg", caption: "Spa bathroom with freestanding tub, fluted-oak vanity & forest window", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/oliver-residence/12-primary-bedroom-suite.jpg", caption: "Serene primary bedroom suite with hillside tree canopy", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/oliver-residence/13-panoramic-mountain-nook.jpg", caption: "Upper-level corner glass lounge overlooking Hout Bay valley", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/oliver-residence/14-olive-study-prod-office.jpg", caption: "Olive-green study — ideal as production office or character set", type: "technical", category: "Technical" },
     ],
   },
   {
@@ -198,20 +216,20 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       specialNotes: "Rich collector artwork and sculptural antiques throughout; standard fine-art care protocol applies.",
     },
     photos: [
-      { url: "/locations/houses/beezy-residence/01-hero-manor-table-mountain.jpg", caption: "Hero elevation: White colonial manor, manicured lawn & Table Mountain backdrop", type: "hero" },
-      { url: "/locations/houses/beezy-residence/02-colonial-garden-elevation.jpg", caption: "Heritage portico, stone well & sunlit mountain garden", type: "hero" },
-      { url: "/locations/houses/beezy-residence/03-grand-entrance-staircase.jpg", caption: "Double-volume black-and-white tiled entrance hall & sweeping staircase", type: "hero" },
-      { url: "/locations/houses/beezy-residence/04-crimson-art-salon.jpg", caption: "Crimson collector salon with crystal chandelier & curated art walls", type: "hero" },
-      { url: "/locations/houses/beezy-residence/05-cobalt-formal-dining.jpg", caption: "Cobalt-blue formal dining room with tall antique armoires", type: "hero" },
-      { url: "/locations/houses/beezy-residence/06-saffron-gallery-lounge.jpg", caption: "Saffron art gallery lounge opening to garden terrace", type: "hero" },
-      { url: "/locations/houses/beezy-residence/07-emerald-farmhouse-kitchen.jpg", caption: "Character emerald-green open kitchen & long timber refectory table", type: "hero" },
-      { url: "/locations/houses/beezy-residence/08-mountain-view-balcony.jpg", caption: "Upper wrought-iron balcony framing Table Mountain & palm canopy", type: "hero" },
-      { url: "/locations/houses/beezy-residence/09-stained-glass-landing.jpg", caption: "Arched stained-glass windows overlooking grand gallery stairwell", type: "hero" },
-      { url: "/locations/houses/beezy-residence/10-slate-primary-suite.jpg", caption: "Moody slate-blue primary suite with Persian rugs & art walls", type: "hero" },
-      { url: "/locations/houses/beezy-residence/11-coffered-dome-bathroom.jpg", caption: "Sculptural freestanding tub bathroom with patterned dome ceiling", type: "hero" },
-      { url: "/locations/houses/beezy-residence/12-outdoor-copper-tub-terrace.jpg", caption: "Private whitewashed terrace with outdoor soaking tub & mountain views", type: "hero" },
-      { url: "/locations/houses/beezy-residence/13-tech-motor-court-driveway.jpg", caption: "Technical Scout: Curved private tree-lined driveway approach below Table Mountain", type: "technical" },
-      { url: "/locations/houses/beezy-residence/14-tech-forecourt-garages.jpg", caption: "Technical Scout: Wide paved motor court & triple-bay garage load-in zone", type: "technical" },
+      { url: "/locations/houses/beezy-residence/01-hero-manor-table-mountain.jpg", caption: "Hero elevation: White colonial manor, manicured lawn & Table Mountain backdrop", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/beezy-residence/02-colonial-garden-elevation.jpg", caption: "Heritage portico, stone well & sunlit mountain garden", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/beezy-residence/03-grand-entrance-staircase.jpg", caption: "Double-volume black-and-white tiled entrance hall & sweeping staircase", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/beezy-residence/04-crimson-art-salon.jpg", caption: "Crimson collector salon with crystal chandelier & curated art walls", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/beezy-residence/05-cobalt-formal-dining.jpg", caption: "Cobalt-blue formal dining room with tall antique armoires", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/beezy-residence/06-saffron-gallery-lounge.jpg", caption: "Saffron art gallery lounge opening to garden terrace", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/beezy-residence/07-emerald-farmhouse-kitchen.jpg", caption: "Character emerald-green open kitchen & long timber refectory table", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/beezy-residence/08-mountain-view-balcony.jpg", caption: "Upper wrought-iron balcony framing Table Mountain & palm canopy", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/beezy-residence/09-stained-glass-landing.jpg", caption: "Arched stained-glass windows overlooking grand gallery stairwell", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/beezy-residence/10-slate-primary-suite.jpg", caption: "Moody slate-blue primary suite with Persian rugs & art walls", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/beezy-residence/11-coffered-dome-bathroom.jpg", caption: "Sculptural freestanding tub bathroom with patterned dome ceiling", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/beezy-residence/12-outdoor-copper-tub-terrace.jpg", caption: "Private whitewashed terrace with outdoor soaking tub & mountain views", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/beezy-residence/13-tech-motor-court-driveway.jpg", caption: "Technical Scout: Curved private tree-lined driveway approach below Table Mountain", type: "technical", category: "Technical" },
+      { url: "/locations/houses/beezy-residence/14-tech-forecourt-garages.jpg", caption: "Technical Scout: Wide paved motor court & triple-bay garage load-in zone", type: "technical", category: "Technical" },
     ],
   },
   {
@@ -225,7 +243,7 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
     scope: "Commercial Film & Photography Only",
     summary:
       "Expansive resort-style architectural residence built around a tranquil koi reflection pond and palm-lined travertine deck. Features a lush botanical pergola dining patio, cocktail bar lounge, formal dining hall, timber-ceiling projection media room, glass sunroom, entertainer's kitchen, dedicated guest suites for HMU/green room, and a massive paved unit parking court.",
-    heroImage: "/locations/houses/high-end-villa/01-hero-courtyard-pond-villa.jpg",
+    heroImage: "/locations/houses/high-end-villa/00-hero-palm-forecourt-villa.jpg",
     features: [
       "Koi Pond / Garden",
       "Wide Driveway / Parking",
@@ -235,36 +253,44 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       "Rooftop / Terrace",
     ],
     rooms: [
+      "Palm-framed architectural entrance facade & expansive paved motor court",
       "Central koi reflection pond & palm travertine courtyard deck",
       "Botanical greenery-draped pergola outdoor dining terrace",
-      "Rose-toned cocktail bar lounge & formal dining bar",
-      "Timber-ceiling media / cinema projection lounge",
+      "Rose-toned cocktail bar conservatory & formal banquet dining hall",
+      "Timber-ceiling media / cinema projection lounge & sunlit private sitting lounge",
       "Corner glass palm-view sunroom with hanging cane chair",
-      "Large granite entertainer's kitchen for sets or catering",
-      "Dedicated guest bedrooms ideal for HMU / wardrobe / green room",
-      "Expansive paved unit parking forecourt & multi-bay staging garage",
+      "Large granite entertainer's kitchen & commercial espresso bar",
+      "Multiple en-suite guest bedrooms with freestanding-tub bath ideal for HMU / green room",
     ],
     specs: {
       bedrooms: "Multiple En-Suite Guest Suites + Dedicated Bar & Media Wings",
-      parking: "Large paved private forecourt easily accommodating multiple tech vehicles & crew vans + huge staging garage",
-      access: "Step-free wide courtyard and garage staging access for heavy lighting & grip gear",
+      parking: "Expansive paved private forecourt easily accommodating multiple tech vehicles & crew vans",
+      access: "Step-free wide courtyard and forecourt staging access for heavy lighting & grip gear",
       lighting: "Open Northern Suburbs sunshine across the central water courtyard with shaded botanical patio cover",
       crewSuitability: "Excellent for multi-scene drama series, lifestyle TVCs, hospitality stand-ins & medium-to-large crews",
       specialNotes: "Built-in basecamp-friendly parking and generous indoor holding spaces minimize external unit logistics.",
     },
     photos: [
-      { url: "/locations/houses/high-end-villa/01-hero-courtyard-pond-villa.jpg", caption: "Hero elevation: Resort-style white villa wrapping around central reflection pond", type: "hero" },
-      { url: "/locations/houses/high-end-villa/02-palm-water-feature-deck.jpg", caption: "Wide travertine deck overlooking koi pond, palm trees & glass wing", type: "hero" },
-      { url: "/locations/houses/high-end-villa/03-guest-suite-bedroom.jpg", caption: "Clean contemporary guest suite ideal for bedroom scenes or HMU / green room", type: "hero" },
-      { url: "/locations/houses/high-end-villa/04-botanical-pergola-patio.jpg", caption: "Lush hanging-greenery pergola terrace with long timber dining tables", type: "hero" },
-      { url: "/locations/houses/high-end-villa/05-covered-garden-veranda.jpg", caption: "Covered botanical courtyard veranda with textured greenery pillars", type: "hero" },
-      { url: "/locations/houses/high-end-villa/06-ambient-bar-lounge.jpg", caption: "Ambient cocktail bar & lounge conservatory", type: "hero" },
-      { url: "/locations/houses/high-end-villa/07-executive-dining-bar.jpg", caption: "Formal dining room & integrated timber bar counter", type: "hero" },
-      { url: "/locations/houses/high-end-villa/08-media-lounge-suite.jpg", caption: "Timber-ceiling media & projection lounge with leather corner seating", type: "hero" },
-      { url: "/locations/houses/high-end-villa/09-glass-sunroom-lounge.jpg", caption: "Corner glass sunroom with hanging cane chair overlooking palm courtyard", type: "hero" },
-      { url: "/locations/houses/high-end-villa/10-entertainers-kitchen.jpg", caption: "Spacious dark-wood & granite entertainer's kitchen", type: "hero" },
-      { url: "/locations/houses/high-end-villa/11-tech-unit-parking-forecourt.jpg", caption: "Technical Scout: Expansive paved forecourt for unit trucks & crew vehicles", type: "technical" },
-      { url: "/locations/houses/high-end-villa/12-tech-garage-staging-bay.jpg", caption: "Technical Scout: Large covered multi-bay garage for gear staging & lock-up", type: "technical" },
+      { url: "/locations/houses/high-end-villa/00-hero-palm-forecourt-villa.jpg", caption: "Hero elevation: Palm-framed architectural estate facade & expansive paved arrival court", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/high-end-villa/01-hero-courtyard-pond-villa.jpg", caption: "Resort-style white villa wrapping around central koi reflection pond", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/high-end-villa/02-palm-water-feature-deck.jpg", caption: "Wide travertine deck overlooking koi pond, palm trees & glass wing", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/high-end-villa/04-botanical-pergola-patio.jpg", caption: "Lush hanging-greenery pergola terrace with long timber dining tables", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/high-end-villa/05-covered-garden-veranda.jpg", caption: "Covered botanical courtyard veranda with textured greenery pillars", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/high-end-villa/18-architectural-entrance-foyer.jpg", caption: "Daylight architectural entrance foyer & gallery hallway", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/high-end-villa/11-formal-banquet-dining-hall.jpg", caption: "Grand formal banquet dining hall with stone fireplace & curtained window wall", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/high-end-villa/12-espresso-coffee-bar-dining.jpg", caption: "Commercial espresso & coffee bar counter overlooking formal dining room", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/high-end-villa/07-executive-dining-bar.jpg", caption: "Formal dining room & integrated timber bar counter", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/high-end-villa/06-ambient-bar-lounge.jpg", caption: "Ambient cocktail bar & lounge conservatory", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/high-end-villa/13-curved-mahogany-cocktail-bar.jpg", caption: "Curved mahogany cocktail bar counter inside rose-walled conservatory", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/high-end-villa/08-media-lounge-suite.jpg", caption: "Timber-ceiling media & projection lounge with leather corner seating", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/high-end-villa/14-timber-ceiling-courtyard-lounge.jpg", caption: "Wide-angle timber-ceiling lounge opening through glass doors to courtyard", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/high-end-villa/15-sunlit-white-sitting-lounge.jpg", caption: "Sunlit private sitting lounge & ideal talent green room", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/high-end-villa/09-glass-sunroom-lounge.jpg", caption: "Corner glass sunroom with hanging cane chair overlooking palm courtyard", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/high-end-villa/10-entertainers-kitchen.jpg", caption: "Spacious dark-wood & granite entertainer's kitchen", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/high-end-villa/03-guest-suite-bedroom.jpg", caption: "Clean contemporary guest suite ideal for bedroom scenes or HMU / green room", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/high-end-villa/16-corner-master-guest-suite.jpg", caption: "Bright corner master guest suite with dual curtained windows", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/high-end-villa/17-freestanding-tub-ensuite-bath.jpg", caption: "Modern en-suite bathroom featuring freestanding soaking tub", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/high-end-villa/19-tech-unit-parking-forecourt.jpg", caption: "Technical Scout: Expansive paved forecourt for unit trucks & crew vehicles", type: "technical", category: "Technical" },
     ],
   },
   {
@@ -307,20 +333,20 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       specialNotes: "Uninterrupted 180-degree Hout Bay ocean and mountain backdrops visible from both interior and terrace angles.",
     },
     photos: [
-      { url: "/locations/houses/hout-bay-view/01-hero-panoramic-ocean-terrace.jpg", caption: "Hero vista: Elevated dining terrace overlooking Hout Bay beach, ocean & Sentinel Peak", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/02-white-villa-pool-mountains.jpg", caption: "Contemporary white multi-level architecture with swimming pool & mountain peaks", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/03-poolside-lawn-elevation.jpg", caption: "Poolside lawn, landscaped terraces & wrap-around glass facade", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/04-panoramic-glass-lounge.jpg", caption: "Wrap-around panoramic glass living room with mountain & valley outlook", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/05-bay-view-dining-pavilion.jpg", caption: "Light-filled glass dining pavilion with uninterrupted bay panorama", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/06-matte-black-kitchen-lounge.jpg", caption: "Sleek matte-black designer kitchen, timber island & open living area", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/07-corner-glass-living-vista.jpg", caption: "Corner floor-to-ceiling glass lounge opening onto Hout Bay valley views", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/08-glass-conservatory-dining.jpg", caption: "Sunlit glass-roofed conservatory dining room framed by hillside greenery", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/09-minimalist-foyer-staircase.jpg", caption: "Clean travertine & glass-balustrade minimalist entrance hall", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/10-ocean-view-master-suite.jpg", caption: "Primary bedroom suite with panoramic bay-view balcony doors", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/11-glass-balcony-bay-vista.jpg", caption: "Private upper glass sun deck overlooking swimming pool & ocean", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/12-designer-stone-bathroom.jpg", caption: "Contemporary stone-clad double-vanity luxury bathroom", type: "hero" },
-      { url: "/locations/houses/hout-bay-view/13-tech-cobbled-driveway-entry.jpg", caption: "Technical Scout: Wide gated cobbled private driveway & street arrival", type: "technical" },
-      { url: "/locations/houses/hout-bay-view/14-tech-shaded-parking-court.jpg", caption: "Technical Scout: Large shaded cobbled forecourt ideal for tech vans & staging", type: "technical" },
+      { url: "/locations/houses/hout-bay-view/01-hero-panoramic-ocean-terrace.jpg", caption: "Hero vista: Elevated dining terrace overlooking Hout Bay beach, ocean & Sentinel Peak", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/hout-bay-view/02-white-villa-pool-mountains.jpg", caption: "Contemporary white multi-level architecture with swimming pool & mountain peaks", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/hout-bay-view/03-poolside-lawn-elevation.jpg", caption: "Poolside lawn, landscaped terraces & wrap-around glass facade", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/hout-bay-view/04-panoramic-glass-lounge.jpg", caption: "Wrap-around panoramic glass living room with mountain & valley outlook", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/hout-bay-view/05-bay-view-dining-pavilion.jpg", caption: "Light-filled glass dining pavilion with uninterrupted bay panorama", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/hout-bay-view/06-matte-black-kitchen-lounge.jpg", caption: "Sleek matte-black designer kitchen, timber island & open living area", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/hout-bay-view/07-corner-glass-living-vista.jpg", caption: "Corner floor-to-ceiling glass lounge opening onto Hout Bay valley views", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/hout-bay-view/08-glass-conservatory-dining.jpg", caption: "Sunlit glass-roofed conservatory dining room framed by hillside greenery", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/hout-bay-view/09-minimalist-foyer-staircase.jpg", caption: "Clean travertine & glass-balustrade minimalist entrance hall", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/hout-bay-view/10-ocean-view-master-suite.jpg", caption: "Primary bedroom suite with panoramic bay-view balcony doors", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/hout-bay-view/11-glass-balcony-bay-vista.jpg", caption: "Private upper glass sun deck overlooking swimming pool & ocean", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/hout-bay-view/12-designer-stone-bathroom.jpg", caption: "Contemporary stone-clad double-vanity luxury bathroom", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/hout-bay-view/13-tech-cobbled-driveway-entry.jpg", caption: "Technical Scout: Wide gated cobbled private driveway & street arrival", type: "technical", category: "Technical" },
+      { url: "/locations/houses/hout-bay-view/14-tech-shaded-parking-court.jpg", caption: "Technical Scout: Large shaded cobbled forecourt ideal for tech vans & staging", type: "technical", category: "Technical" },
     ],
   },
   {
@@ -361,18 +387,18 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       specialNotes: "Private high-walled pool courtyard offers wind-sheltered shooting even on breezy coastal days.",
     },
     photos: [
-      { url: "/locations/houses/de-heim-residence/01-hero-courtyard-pool-villa.jpg", caption: "Hero elevation: Clean white rectilinear coastal villa, lush lawn & lap pool", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/02-rooftop-table-mountain-deck.jpg", caption: "Rooftop stone terrace with iconic direct Table Mountain & ocean skyline views", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/03-poolside-lounger-deck.jpg", caption: "Sheltered poolside lounger deck framed by modern white architecture", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/04-turquoise-lap-pool-palms.jpg", caption: "Turquoise lap pool, manicured lawn & tropical palm backdrop", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/05-modern-courtyard-balcony.jpg", caption: "Inner courtyard elevation showing cantilevered upper balcony & wide glass sliders", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/06-open-plan-timber-lounge.jpg", caption: "Wide hardwood-floor living room flowing seamlessly onto poolside deck", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/07-terracotta-living-garden.jpg", caption: "Vibrant terracotta feature-wall lounge opening to sunlit pool patio", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/08-modern-kitchen-dining.jpg", caption: "Contemporary oak-and-stainless island kitchen & warm dining zone", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/09-upper-timber-balcony-pool.jpg", caption: "Sunny upper-level timber veranda looking down over lap pool & palms", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/10-freestanding-tub-bathroom.jpg", caption: "Minimalist spa bathroom with freestanding oval tub & clerestory light", type: "hero" },
-      { url: "/locations/houses/de-heim-residence/11-tech-modern-street-facade.jpg", caption: "Technical Scout: Clean contemporary street facade & flat coastal frontage", type: "technical" },
-      { url: "/locations/houses/de-heim-residence/12-tech-double-garage-access.jpg", caption: "Technical Scout: Spacious double garage for direct equipment staging & load-in", type: "technical" },
+      { url: "/locations/houses/de-heim-residence/01-hero-courtyard-pool-villa.jpg", caption: "Hero elevation: Clean white rectilinear coastal villa, lush lawn & lap pool", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/de-heim-residence/02-rooftop-table-mountain-deck.jpg", caption: "Rooftop stone terrace with iconic direct Table Mountain & ocean skyline views", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/de-heim-residence/03-poolside-lounger-deck.jpg", caption: "Sheltered poolside lounger deck framed by modern white architecture", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/de-heim-residence/04-turquoise-lap-pool-palms.jpg", caption: "Turquoise lap pool, manicured lawn & tropical palm backdrop", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/de-heim-residence/05-modern-courtyard-balcony.jpg", caption: "Inner courtyard elevation showing cantilevered upper balcony & wide glass sliders", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/de-heim-residence/06-open-plan-timber-lounge.jpg", caption: "Wide hardwood-floor living room flowing seamlessly onto poolside deck", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/de-heim-residence/07-terracotta-living-garden.jpg", caption: "Vibrant terracotta feature-wall lounge opening to sunlit pool patio", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/de-heim-residence/08-modern-kitchen-dining.jpg", caption: "Contemporary oak-and-stainless island kitchen & warm dining zone", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/de-heim-residence/09-upper-timber-balcony-pool.jpg", caption: "Sunny upper-level timber veranda looking down over lap pool & palms", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/de-heim-residence/10-freestanding-tub-bathroom.jpg", caption: "Minimalist spa bathroom with freestanding oval tub & clerestory light", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/de-heim-residence/11-tech-modern-street-facade.jpg", caption: "Technical Scout: Clean contemporary street facade & flat coastal frontage", type: "technical", category: "Technical" },
+      { url: "/locations/houses/de-heim-residence/12-tech-double-garage-access.jpg", caption: "Technical Scout: Spacious double garage for direct equipment staging & load-in", type: "technical", category: "Technical" },
     ],
   },
   {
@@ -414,20 +440,20 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       specialNotes: "Expansive clean white modernist elevations and elevated green roof terrace offer multiple distinct hero looks on one estate.",
     },
     photos: [
-      { url: "/locations/houses/the-cube/01-hero-white-cube-pool.jpg", caption: "Hero elevation: Minimalist white Cube villa, turquoise pool & palm garden", type: "hero" },
-      { url: "/locations/houses/the-cube/02-pergola-poolside-dining.jpg", caption: "Slatted timber pergola outdoor dining terrace overlooking swimming pool", type: "hero" },
-      { url: "/locations/houses/the-cube/03-modernist-white-facade.jpg", caption: "Sculptural rectilinear white facade & cantilevered balcony framed by palms", type: "hero" },
-      { url: "/locations/houses/the-cube/04-green-roof-mountain-terrace.jpg", caption: "Elevated green-lawn roof terrace with skylights & sweeping Hout Bay mountain peaks", type: "hero" },
-      { url: "/locations/houses/the-cube/05-upper-courtyard-mountain-view.jpg", caption: "Minimalist upper white architectural courtyard & mountain backdrop", type: "hero" },
-      { url: "/locations/houses/the-cube/06-pool-palms-mountain-vista.jpg", caption: "Poolside sun deck framed by mature palms & mountain silhouette", type: "hero" },
-      { url: "/locations/houses/the-cube/07-circular-glass-dining-room.jpg", caption: "Curved glass-walled dining room with sculptural chandelier & garden outlook", type: "hero" },
-      { url: "/locations/houses/the-cube/08-minimalist-sage-kitchen.jpg", caption: "Contemporary sage-accent kitchen opening directly to glass courtyard", type: "hero" },
-      { url: "/locations/houses/the-cube/09-open-plan-lounge-sheers.jpg", caption: "Bright open-plan living wing with soft floor-to-ceiling sheer drapes", type: "hero" },
-      { url: "/locations/houses/the-cube/10-mountain-view-primary-suite.jpg", caption: "Upper primary bedroom suite with corner mountain-view glazing & balcony", type: "hero" },
-      { url: "/locations/houses/the-cube/11-contemporary-guest-suite.jpg", caption: "Serene contemporary guest suite ideal for bedroom scenes or HMU", type: "hero" },
-      { url: "/locations/houses/the-cube/12-architectural-concrete-bath.jpg", caption: "Architectural stone-and-glass walk-in shower luxury bathroom", type: "hero" },
-      { url: "/locations/houses/the-cube/13-tech-sweeping-driveway-arrival.jpg", caption: "Technical Scout: Wide cobbled private driveway & sweeping estate arrival", type: "technical" },
-      { url: "/locations/houses/the-cube/14-tech-gated-entry-unit-access.jpg", caption: "Technical Scout: Wide gated street entrance for smooth tech van & crew load-in", type: "technical" },
+      { url: "/locations/houses/the-cube/01-hero-white-cube-pool.jpg", caption: "Hero elevation: Minimalist white Cube villa, turquoise pool & palm garden", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/the-cube/02-pergola-poolside-dining.jpg", caption: "Slatted timber pergola outdoor dining terrace overlooking swimming pool", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/the-cube/03-modernist-white-facade.jpg", caption: "Sculptural rectilinear white facade & cantilevered balcony framed by palms", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/the-cube/04-green-roof-mountain-terrace.jpg", caption: "Elevated green-lawn roof terrace with skylights & sweeping Hout Bay mountain peaks", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/the-cube/05-upper-courtyard-mountain-view.jpg", caption: "Minimalist upper white architectural courtyard & mountain backdrop", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/the-cube/06-pool-palms-mountain-vista.jpg", caption: "Poolside sun deck framed by mature palms & mountain silhouette", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/the-cube/07-circular-glass-dining-room.jpg", caption: "Curved glass-walled dining room with sculptural chandelier & garden outlook", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/the-cube/08-minimalist-sage-kitchen.jpg", caption: "Contemporary sage-accent kitchen opening directly to glass courtyard", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/the-cube/09-open-plan-lounge-sheers.jpg", caption: "Bright open-plan living wing with soft floor-to-ceiling sheer drapes", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/the-cube/10-mountain-view-primary-suite.jpg", caption: "Upper primary bedroom suite with corner mountain-view glazing & balcony", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/the-cube/11-contemporary-guest-suite.jpg", caption: "Serene contemporary guest suite ideal for bedroom scenes or HMU", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/the-cube/12-architectural-concrete-bath.jpg", caption: "Architectural stone-and-glass walk-in shower luxury bathroom", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/the-cube/13-tech-sweeping-driveway-arrival.jpg", caption: "Technical Scout: Wide cobbled private driveway & sweeping estate arrival", type: "technical", category: "Technical" },
+      { url: "/locations/houses/the-cube/14-tech-gated-entry-unit-access.jpg", caption: "Technical Scout: Wide gated street entrance for smooth tech van & crew load-in", type: "technical", category: "Technical" },
     ],
   },
   {
@@ -469,20 +495,20 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       specialNotes: "Multiple standalone timber-and-glass structures set privately within mature Hout Bay forest canopy; signed non-exclusive representation on file.",
     },
     photos: [
-      { url: "/locations/houses/amara-moon/01-hero-forest-stilt-retreat.jpg", caption: "Hero elevation: Architectural timber & glass stilt retreat in the Hout Bay forest canopy", type: "hero" },
-      { url: "/locations/houses/amara-moon/02-aframe-cabin-pine-canopy.jpg", caption: "Standalone timber-and-glass A-frame cabin nestled among tall Hout Bay pines", type: "hero" },
-      { url: "/locations/houses/amara-moon/03-forest-lap-pool-deck.jpg", caption: "Sunlit timber lap-pool deck surrounded by mature forest trees", type: "hero" },
-      { url: "/locations/houses/amara-moon/04-timber-pergola-firepit-deck.jpg", caption: "Shaded timber pergola lounge & outdoor firepit terrace beside the pool", type: "hero" },
-      { url: "/locations/houses/amara-moon/05-sun-loungers-pool-canopy.jpg", caption: "Wide poolside timber sun deck framed by lush forest foliage", type: "hero" },
-      { url: "/locations/houses/amara-moon/06-double-volume-timber-studio.jpg", caption: "Soaring double-volume A-frame timber studio pavilion with loft mezzanine", type: "hero" },
-      { url: "/locations/houses/amara-moon/07-glass-gable-forest-lounge.jpg", caption: "Double-height glass-gable living room framing the Hout Bay forest canopy", type: "hero" },
-      { url: "/locations/houses/amara-moon/08-loft-living-open-kitchen.jpg", caption: "Bright vaulted open-plan lounge, wood stove & glass-balustrade mezzanine", type: "hero" },
-      { url: "/locations/houses/amara-moon/09-mezzanine-living-dining.jpg", caption: "Airy vaulted loft living and kitchen interior with warm hardwood floors", type: "hero" },
-      { url: "/locations/houses/amara-moon/10-aframe-skylight-master-suite.jpg", caption: "Pitched-roof A-frame master suite with skylights & warm timber flooring", type: "hero" },
-      { url: "/locations/houses/amara-moon/11-loft-bedroom-forest-balcony.jpg", caption: "Upper loft bedroom suite opening onto private forest-canopy Juliet balcony", type: "hero" },
-      { url: "/locations/houses/amara-moon/12-forest-koi-pond-walkway.jpg", caption: "Tranquil timber-decked forest pond & stone garden walkway", type: "hero" },
-      { url: "/locations/houses/amara-moon/13-tech-stone-pillar-gate-entry.jpg", caption: "Technical Scout: Stone-pillared gated forest entrance & driveway approach", type: "technical" },
-      { url: "/locations/houses/amara-moon/14-tech-timber-barn-staging-court.jpg", caption: "Technical Scout: Level gravel forecourt & timber barn for crew parking / gear staging", type: "technical" },
+      { url: "/locations/houses/amara-moon/01-hero-forest-stilt-retreat.jpg", caption: "Hero elevation: Architectural timber & glass stilt retreat in the Hout Bay forest canopy", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/amara-moon/02-aframe-cabin-pine-canopy.jpg", caption: "Standalone timber-and-glass A-frame cabin nestled among tall Hout Bay pines", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/amara-moon/03-forest-lap-pool-deck.jpg", caption: "Sunlit timber lap-pool deck surrounded by mature forest trees", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/amara-moon/04-timber-pergola-firepit-deck.jpg", caption: "Shaded timber pergola lounge & outdoor firepit terrace beside the pool", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/amara-moon/05-sun-loungers-pool-canopy.jpg", caption: "Wide poolside timber sun deck framed by lush forest foliage", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/amara-moon/06-double-volume-timber-studio.jpg", caption: "Soaring double-volume A-frame timber studio pavilion with loft mezzanine", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/amara-moon/07-glass-gable-forest-lounge.jpg", caption: "Double-height glass-gable living room framing the Hout Bay forest canopy", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/amara-moon/08-loft-living-open-kitchen.jpg", caption: "Bright vaulted open-plan lounge, wood stove & glass-balustrade mezzanine", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/amara-moon/09-mezzanine-living-dining.jpg", caption: "Airy vaulted loft living and kitchen interior with warm hardwood floors", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/amara-moon/10-aframe-skylight-master-suite.jpg", caption: "Pitched-roof A-frame master suite with skylights & warm timber flooring", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/amara-moon/11-loft-bedroom-forest-balcony.jpg", caption: "Upper loft bedroom suite opening onto private forest-canopy Juliet balcony", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/amara-moon/12-forest-koi-pond-walkway.jpg", caption: "Tranquil timber-decked forest pond & stone garden walkway", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/amara-moon/13-tech-stone-pillar-gate-entry.jpg", caption: "Technical Scout: Stone-pillared gated forest entrance & driveway approach", type: "technical", category: "Technical" },
+      { url: "/locations/houses/amara-moon/14-tech-timber-barn-staging-court.jpg", caption: "Technical Scout: Level gravel forecourt & timber barn for crew parking / gear staging", type: "technical", category: "Technical" },
     ],
   },
   {
@@ -524,20 +550,76 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       specialNotes: "Celebrated South African modernist heritage landmark; strict architectural & fine-art protection protocol applies.",
     },
     photos: [
-      { url: "/locations/houses/die-es/01-hero-ocean-living-floating-stair.jpg", caption: "Hero interior: Ocean-view concrete living hall & cable-suspended floating timber staircase", type: "hero" },
-      { url: "/locations/houses/die-es/02-floating-staircase-hearth.jpg", caption: "Sculptural suspended floating staircase & cavernous whitewashed hearth", type: "hero" },
-      { url: "/locations/houses/die-es/03-panoramic-ocean-lounge.jpg", caption: "Panoramic Camps Bay living hall with terracotta tiles & Atlantic vista", type: "hero" },
-      { url: "/locations/houses/die-es/04-fireplace-library-sunken-lounge.jpg", caption: "Built-in wrap-around fireplace lounge, library shelves & glass orb pendant", type: "hero" },
-      { url: "/locations/houses/die-es/05-courtyard-dining-piano-hall.jpg", caption: "Sunlit dining hall with grand piano opening onto signature perforated courtyard", type: "hero" },
-      { url: "/locations/houses/die-es/06-modernist-character-kitchen.jpg", caption: "Mid-century modernist character kitchen with cobalt tile & warm timber joinery", type: "hero" },
-      { url: "/locations/houses/die-es/07-vaulted-timber-library-suite.jpg", caption: "Iconic catenary vaulted pine-timber ceiling & floor-to-ceiling library bedroom", type: "hero" },
-      { url: "/locations/houses/die-es/08-arched-window-ocean-study.jpg", caption: "Arched timber-vaulted ocean study with rounded porthole doorway", type: "hero" },
-      { url: "/locations/houses/die-es/09-blue-louvre-sun-gallery.jpg", caption: "Curved timber-vaulted gallery lined with sky-blue vertical brise-soleil louvers", type: "hero" },
-      { url: "/locations/houses/die-es/10-sculptural-oculus-entry-corridor.jpg", caption: "Organic sculptural white plaster tunnel corridor beneath circular oculus skylight", type: "hero" },
-      { url: "/locations/houses/die-es/11-vaulted-ocean-view-bath.jpg", caption: "Arched mid-century ocean-view bathroom & louvered study landing", type: "hero" },
-      { url: "/locations/houses/die-es/12-perforated-wall-courtyard.jpg", caption: "Private sunlit dining patio framed by signature perforated white screen wall", type: "hero" },
-      { url: "/locations/houses/die-es/13-tech-sculptural-exterior-facade.jpg", caption: "Technical Scout: Sculptural wave roofline, chimney & cantilevered ocean turret", type: "technical" },
-      { url: "/locations/houses/die-es/14-tech-stone-entry-driveway-access.jpg", caption: "Technical Scout: Stone-walled terraced arrival path & upper hillside carport", type: "technical" },
+      { url: "/locations/houses/die-es/01-hero-ocean-living-floating-stair.jpg", caption: "Hero interior: Ocean-view concrete living hall & cable-suspended floating timber staircase", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/die-es/02-floating-staircase-hearth.jpg", caption: "Sculptural suspended floating staircase & cavernous whitewashed hearth", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/die-es/03-panoramic-ocean-lounge.jpg", caption: "Panoramic Camps Bay living hall with terracotta tiles & Atlantic vista", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/die-es/04-fireplace-library-sunken-lounge.jpg", caption: "Built-in wrap-around fireplace lounge, library shelves & glass orb pendant", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/die-es/05-courtyard-dining-piano-hall.jpg", caption: "Sunlit dining hall with grand piano opening onto signature perforated courtyard", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/die-es/06-modernist-character-kitchen.jpg", caption: "Mid-century modernist character kitchen with cobalt tile & warm timber joinery", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/die-es/07-vaulted-timber-library-suite.jpg", caption: "Iconic catenary vaulted pine-timber ceiling & floor-to-ceiling library bedroom", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/die-es/08-arched-window-ocean-study.jpg", caption: "Arched timber-vaulted ocean study with rounded porthole doorway", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/die-es/09-blue-louvre-sun-gallery.jpg", caption: "Curved timber-vaulted gallery lined with sky-blue vertical brise-soleil louvers", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/die-es/10-sculptural-oculus-entry-corridor.jpg", caption: "Organic sculptural white plaster tunnel corridor beneath circular oculus skylight", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/die-es/11-vaulted-ocean-view-bath.jpg", caption: "Arched mid-century ocean-view bathroom & louvered study landing", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/die-es/12-perforated-wall-courtyard.jpg", caption: "Private sunlit dining patio framed by signature perforated white screen wall", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/die-es/13-tech-sculptural-exterior-facade.jpg", caption: "Technical Scout: Sculptural wave roofline, chimney & cantilevered ocean turret", type: "technical", category: "Technical" },
+      { url: "/locations/houses/die-es/14-tech-stone-entry-driveway-access.jpg", caption: "Technical Scout: Stone-walled terraced arrival path & upper hillside carport", type: "technical", category: "Technical" },
     ],
   },
 ];
+
+export function getHouseBySlug(slug: string): HouseLocation | undefined {
+  return HOUSE_LOCATIONS.find((h) => h.id === slug);
+}
+
+/**
+ * Returns a presentation-ordered photo array so the initial 3-photo bento spread
+ * pairs the primary hero shot with a signature Living area shot and a Kitchen (or
+ * distinct hero) shot, placing technical scout shots at the end.
+ */
+export function getOrderedPresentationPhotos(house: HouseLocation): HousePhoto[] {
+  const photos = house.photos;
+  if (photos.length <= 3) return [...photos];
+
+  const picked: HousePhoto[] = [];
+  const used = new Set<string>();
+
+  const addIfAvailable = (p: HousePhoto | undefined) => {
+    if (p && !used.has(p.url)) {
+      picked.push(p);
+      used.add(p.url);
+    }
+  };
+
+  // Slot 0: Primary hero image
+  addIfAvailable(photos.find((p) => p.url === house.heroImage) ?? photos[0]);
+
+  // Slot 1: Signature Living areas hero shot
+  addIfAvailable(
+    photos.find((p) => p.type === "hero" && p.category === "Living areas" && !used.has(p.url)),
+  );
+
+  // Slot 2: Kitchen hero shot, or another distinct hero shot
+  addIfAvailable(
+    photos.find((p) => p.type === "hero" && p.category === "Kitchen" && !used.has(p.url)) ??
+      photos.find((p) => p.type === "hero" && !used.has(p.url)),
+  );
+
+  // Remaining hero shots in curated order
+  for (const p of photos) {
+    if (p.type === "hero" && !used.has(p.url)) {
+      picked.push(p);
+      used.add(p.url);
+    }
+  }
+
+  // Technical scout shots at the end
+  for (const p of photos) {
+    if (!used.has(p.url)) {
+      picked.push(p);
+      used.add(p.url);
+    }
+  }
+
+  return picked;
+}

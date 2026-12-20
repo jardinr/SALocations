@@ -1,31 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { HOUSE_LOCATIONS, type HouseLocation } from "@/data/houseLocations";
-import {
-  Search,
-  MapPin,
-  SlidersHorizontal,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  Camera,
-  CheckCircle2,
-  MessageCircle,
-  Mail,
-  Calendar,
-  ArrowLeft,
-  Home,
-  Sparkles,
-} from "lucide-react";
+import { HOUSE_LOCATIONS } from "@/data/houseLocations";
+import "@/styles/location-presentation.css";
 
 export const Route = createFileRoute("/scouted-images-database")({
   head: () => ({
     meta: [
-      { title: "Private House Locations Database | SA Locations Cape Town" },
+      { title: "Film & Photography Locations | SALocations Cape Town" },
       {
         name: "description",
         content:
-          "Searchable database of represented Cape Town private residences for commercial film and photography productions — curated by SA Locations.",
+          "Searchable gallery of Cape Town film & photography locations — each residence with its own full-screen presentation, room filters, and technical scouting notes.",
       },
     ],
   }),
@@ -54,17 +39,114 @@ const FEATURE_FILTERS = [
   "Koi Pond / Garden",
 ] as const;
 
+/* Minimal inline SVGs matching 11-oriole stroke weight */
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg className="sal-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="5" y1="12" x2="19" y2="12" />
+      <polyline points="12 5 19 12 12 19" />
+    </svg>
+  );
+}
+
+function HeartFilledIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+    </svg>
+  );
+}
+
+function LinkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
+
+function MessageIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+      <polyline points="22,6 12,13 2,6" />
+    </svg>
+  );
+}
+
 function HouseLocationsDatabase() {
   const [query, setQuery] = useState("");
   const [selectedRegion, setSelectedRegion] = useState<string>("All Regions");
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
-  const [activeHouse, setActiveHouse] = useState<HouseLocation | null>(null);
-  const [photoFilter, setPhotoFilter] = useState<"all" | "hero" | "technical">("all");
-  const [photoIndex, setPhotoIndex] = useState(0);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [favCounts, setFavCounts] = useState<Record<string, number>>({});
+
+  // SSR-safe read of saved photo favourites per house
+  useEffect(() => {
+    const counts: Record<string, number> = {};
+    for (const h of HOUSE_LOCATIONS) {
+      try {
+        const raw = window.localStorage.getItem(`sal-favs-${h.id}`);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            counts[h.id] = parsed.length;
+          }
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+    setFavCounts(counts);
+  }, []);
 
   const toggleFeature = (feat: string) => {
     setSelectedFeatures((prev) =>
-      prev.includes(feat) ? prev.filter((f) => f !== feat) : [...prev, feat]
+      prev.includes(feat) ? prev.filter((f) => f !== feat) : [...prev, feat],
     );
   };
 
@@ -105,616 +187,328 @@ function HouseLocationsDatabase() {
     });
   }, [query, selectedRegion, selectedFeatures]);
 
-  const modalPhotos = useMemo(() => {
-    if (!activeHouse) return [];
-    if (photoFilter === "all") return activeHouse.photos;
-    return activeHouse.photos.filter((p) => p.type === photoFilter);
-  }, [activeHouse, photoFilter]);
-
-  useEffect(() => {
-    if (!activeHouse) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveHouse(null);
-      if (e.key === "ArrowRight") {
-        setPhotoIndex((i) => (modalPhotos.length ? (i + 1) % modalPhotos.length : 0));
-      }
-      if (e.key === "ArrowLeft") {
-        setPhotoIndex((i) =>
-          modalPhotos.length ? (i - 1 + modalPhotos.length) % modalPhotos.length : 0
-        );
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [activeHouse, modalPhotos.length]);
-
-  const openHouse = (house: HouseLocation) => {
-    setActiveHouse(house);
-    setPhotoFilter("all");
-    setPhotoIndex(0);
-  };
-
-  const totalVerifiedPhotos = HOUSE_LOCATIONS.reduce(
-    (sum, h) => sum + h.photos.length,
-    0
+  const totalVerifiedPhotos = useMemo(
+    () => HOUSE_LOCATIONS.reduce((sum, h) => sum + h.photos.length, 0),
+    [],
   );
 
+  const totalSavedAcrossAll = useMemo(
+    () => Object.values(favCounts).reduce((sum, c) => sum + c, 0),
+    [favCounts],
+  );
+
+  const handleCopyHouseLink = async (
+    e: React.MouseEvent<HTMLButtonElement>,
+    houseId: string,
+  ) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "https://www.salocations.com";
+    const url = `${origin}/locations/${houseId}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch {
+        // ignore
+      }
+      document.body.removeChild(ta);
+    }
+    setCopiedId(houseId);
+    window.setTimeout(() => {
+      setCopiedId((cur) => (cur === houseId ? null : cur));
+    }, 2000);
+  };
+
+  const hasFilters =
+    query.trim().length > 0 ||
+    selectedRegion !== "All Regions" ||
+    selectedFeatures.length > 0;
+
   return (
-    <main className="min-h-screen bg-[#090B0E] text-stone-100 selection:bg-amber-500/30">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090B0E]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-stone-400 transition hover:text-amber-300"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
+    <div className="sal-pres">
+      {/* ---- Header (matching 11-oriole) ---- */}
+      <header className="sal-header">
+        <div className="sal-wrap sal-header-inner">
+          <div className="sal-header-left">
+            <Link to="/" className="sal-brand" aria-label="SALocations home">
               SALocations
             </Link>
-            <span className="hidden h-4 w-px bg-white/15 sm:inline-block" />
-            <span className="hidden text-xs uppercase tracking-[0.2em] text-amber-400/90 sm:inline-block">
-              Private House Locations Database
+            <span className="sal-header-divider" aria-hidden="true" />
+            <span className="sal-back-link" style={{ cursor: "default" }}>
+              Film &amp; Photography Locations
             </span>
           </div>
-          <div className="flex items-center gap-3">
+
+          <div className="sal-header-actions">
+            {totalSavedAcrossAll > 0 && (
+              <span className="sal-saved-btn" style={{ cursor: "default" }}>
+                <HeartFilledIcon />
+                <span className="sal-saved-label">Saved</span>
+                <span className="sal-count">{totalSavedAcrossAll}</span>
+              </span>
+            )}
             <a
-              href="https://wa.me/27734921998?text=Hi%20Jardin%2C%20I%20would%20like%20to%20enquire%20about%20a%20private%20house%20location%20from%20your%20database."
+              href="https://wa.me/27734921998?text=Hi%20Jardin%2C%20I%20would%20like%20to%20enquire%20about%20a%20location%20from%20SA%20Locations%20Film%20%26%20Photography%20Locations."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-amber-300 transition hover:bg-amber-400 hover:text-black"
+              className="sal-pill-btn"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
-              Enquire
+              <MessageIcon />
+              <span>Enquire</span>
             </a>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="border-b border-white/10 bg-gradient-to-b from-[#11151C] to-[#090B0E]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-3xl">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-amber-300">
-                <Home className="h-3 w-3" />
-                Represented Private Residences · Scouted Images Database
-              </div>
-              <h1
-                className="text-3xl font-light tracking-wide text-white sm:text-5xl"
-                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-              >
-                Cape Town Private House Locations
-              </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-400 sm:text-base">
-                Searchable portfolio of owner-authorised private residences represented by{" "}
-                <span className="text-stone-200">SA Locations</span> for commercial film and
-                photography productions — pairing editorial hero galleries with technical
-                production-logistics scouting shots.
-              </p>
+      <main className="sal-wrap">
+        {/* ---- Hero Heading Row + KPI Strip ---- */}
+        <div className="sal-heading" style={{ marginBottom: 24 }}>
+          <div className="sal-heading-left">
+            <div className="sal-location">
+              <PinIcon />
+              <span>Western Cape, South Africa</span>
             </div>
-
-            {/* Compact KPI & Rates Strip */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3">
-                <div className="text-[10px] uppercase tracking-[0.18em] text-stone-500">
-                  Represented Houses
-                </div>
-                <div className="mt-1 text-xl font-light text-white">
-                  {HOUSE_LOCATIONS.length}
-                </div>
-              </div>
-              <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3">
-                <div className="text-[10px] uppercase tracking-[0.18em] text-stone-500">
-                  Verified Assets
-                </div>
-                <div className="mt-1 text-xl font-light text-white">
-                  {totalVerifiedPhotos}
-                </div>
-              </div>
-              <div className="col-span-2 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 sm:col-span-1">
-                <div className="text-[10px] uppercase tracking-[0.18em] text-stone-500">
-                  Rates
-                </div>
-                <div className="mt-1 whitespace-nowrap text-sm font-medium text-amber-300">
-                  Location fee: POA
-                </div>
-              </div>
-            </div>
+            <h1>Film &amp; Photography Locations</h1>
           </div>
 
-          {/* Search & Filter Bar */}
-          <div className="mt-10 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search houses by suburb, style, or feature (e.g. Clifton, Higgovale, Hout Bay, Plattekloof, pool, pond, art, rooftop)..."
-                  className="w-full rounded-lg border border-white/10 bg-[#0B0E13] py-2.5 pl-10 pr-10 text-sm text-white placeholder:text-stone-500 focus:border-amber-400/60 focus:outline-none"
-                />
-                {query && (
-                  <button
-                    onClick={() => setQuery("")}
-                    aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-
-              {/* Region Filter Pills */}
-              <div className="flex flex-wrap items-center gap-2">
-                {REGIONS.map((region) => (
-                  <button
-                    key={region}
-                    onClick={() => setSelectedRegion(region)}
-                    className={`rounded-lg px-3.5 py-2 text-xs uppercase tracking-[0.14em] transition ${
-                      selectedRegion === region
-                        ? "bg-amber-400 font-medium text-black"
-                        : "border border-white/10 bg-[#0B0E13] text-stone-300 hover:border-white/30 hover:text-white"
-                    }`}
-                  >
-                    {region}
-                  </button>
-                ))}
-              </div>
+          <div className="sal-kpi-strip" aria-label="Locations summary">
+            <div className="sal-kpi">
+              <span className="sal-kpi-label">Locations</span>
+              <span className="sal-kpi-value">{HOUSE_LOCATIONS.length}</span>
             </div>
+            <div className="sal-kpi">
+              <span className="sal-kpi-label">Verified Assets</span>
+              <span className="sal-kpi-value">{totalVerifiedPhotos}</span>
+            </div>
+            <div className="sal-kpi">
+              <span className="sal-kpi-label">Rates</span>
+              <span className="sal-kpi-value teal">Location fee: POA</span>
+            </div>
+          </div>
+        </div>
 
-            {/* Feature Filter Chips */}
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
-              <span className="mr-1 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-stone-500">
-                <SlidersHorizontal className="h-3 w-3" />
-                Features:
-              </span>
-              {FEATURE_FILTERS.map((feat) => {
-                const active = selectedFeatures.includes(feat);
-                return (
-                  <button
-                    key={feat}
-                    onClick={() => toggleFeature(feat)}
-                    className={`rounded-full px-3 py-1 text-xs transition ${
-                      active
-                        ? "border border-amber-400 bg-amber-400/20 text-amber-200"
-                        : "border border-white/10 bg-white/[0.02] text-stone-400 hover:border-white/25 hover:text-stone-200"
-                    }`}
-                  >
-                    {feat}
-                  </button>
-                );
-              })}
-              {(query || selectedRegion !== "All Regions" || selectedFeatures.length > 0) && (
+        {/* ---- Search & Filter Panel ---- */}
+        <div className="sal-index-controls">
+          <div className="sal-index-top-row">
+            <div className="sal-search-wrap">
+              <SearchIcon />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search by suburb, style, or feature (e.g. Clifton, Higgovale, Hout Bay, pool, pond, art)..."
+                className="sal-search-input"
+              />
+              {query && (
                 <button
-                  onClick={clearFilters}
-                  className="ml-auto text-xs text-amber-400 underline underline-offset-4 hover:text-amber-300"
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="sal-search-clear"
                 >
-                  Reset all filters
+                  <CloseIcon />
                 </button>
               )}
             </div>
+
+            <div className="sal-nav" aria-label="Filter by region">
+              {REGIONS.map((region) => (
+                <button
+                  key={region}
+                  type="button"
+                  aria-pressed={selectedRegion === region}
+                  onClick={() => setSelectedRegion(region)}
+                >
+                  {region === "All Regions" ? "All regions" : region}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="sal-filter-row" aria-label="Filter by feature">
+            <span className="sal-filter-label">Features</span>
+            {FEATURE_FILTERS.map((feat) => (
+              <button
+                key={feat}
+                type="button"
+                aria-pressed={selectedFeatures.includes(feat)}
+                onClick={() => toggleFeature(feat)}
+                className="sal-chip"
+              >
+                {feat}
+              </button>
+            ))}
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="sal-chip"
+                style={{
+                  marginLeft: "auto",
+                  borderColor: "#fbbf24",
+                  color: "#fcd34d",
+                }}
+              >
+                Reset filters
+              </button>
+            )}
           </div>
         </div>
-      </section>
 
-      {/* House Cards Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-center justify-between">
-          <p className="text-xs uppercase tracking-[0.18em] text-stone-400">
-            Showing <span className="text-white">{filteredHouses.length}</span> of{" "}
-            {HOUSE_LOCATIONS.length} Represented Residences
-          </p>
-          <p className="hidden text-xs text-stone-500 sm:block">
-            Click any residence to inspect full gallery, technical load-in specs & booking inquiry
-          </p>
+        {/* ---- Count Caption ---- */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 12,
+            margin: "28px 0 20px",
+            fontSize: 13,
+            color: "#a8a29e",
+            fontVariantNumeric: "tabular-nums",
+          }}
+        >
+          <span>
+            Showing <strong style={{ color: "#ffffff" }}>{filteredHouses.length}</strong> of{" "}
+            {HOUSE_LOCATIONS.length} film &amp; photography locations
+          </span>
+          <span>Select any property to open its full-screen presentation</span>
         </div>
 
+        {/* ---- Cards Grid ---- */}
         {filteredHouses.length === 0 ? (
-          <div className="rounded-xl border border-white/10 bg-white/[0.02] p-12 text-center">
-            <p className="text-base text-stone-300">
-              No represented houses match those exact filters yet.
-            </p>
-            <button
-              onClick={clearFilters}
-              className="mt-4 rounded-full bg-amber-400 px-5 py-2 text-xs font-medium uppercase tracking-[0.16em] text-black hover:bg-amber-300"
-            >
-              Show All Houses
+          <div className="sal-empty">
+            <p>No locations match those exact filters yet.</p>
+            <button type="button" onClick={clearFilters} className="sal-pill-btn">
+              Show all locations
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {filteredHouses.map((house) => (
-              <article
-                key={house.id}
-                onClick={() => openHouse(house)}
-                className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#11151C] transition duration-300 hover:border-amber-400/50 hover:shadow-2xl hover:shadow-amber-900/10"
-              >
-                {/* Hero Image */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-black">
-                  <img
-                    src={house.heroImage}
-                    alt={`${house.name} — ${house.suburb}, Cape Town`}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-
-                  {/* Top Badges */}
-                  <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-black/75 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-amber-300 backdrop-blur">
-                      <CheckCircle2 className="h-3 w-3" />
-                      Scouted Images Database
-                    </span>
-                    <span className="rounded-full bg-black/75 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-stone-200 backdrop-blur">
-                      {house.refCode}
-                    </span>
-                  </div>
-
-                  {/* Photo Count */}
-                  <div className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[11px] text-stone-200 backdrop-blur">
-                    <Camera className="h-3.5 w-3.5 text-amber-300" />
-                    {house.photos.length} Photos
-                  </div>
-
-                  {/* Bottom Title Overlay */}
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-amber-300">
-                      <MapPin className="h-3.5 w-3.5" />
-                      {house.suburb} · {house.region}
+          <div className="sal-card-grid">
+            {filteredHouses.map((house) => {
+              const savedCount = favCounts[house.id] ?? 0;
+              const isCopied = copiedId === house.id;
+              return (
+                <Link
+                  key={house.id}
+                  to="/locations/$slug"
+                  params={{ slug: house.id }}
+                  className="sal-house-card"
+                >
+                  <div className="sal-house-thumb">
+                    <img
+                      src={house.heroImage}
+                      alt={`${house.name} — ${house.suburb}, Cape Town`}
+                      loading="lazy"
+                    />
+                    <div className="sal-card-overlay-top">
+                      <span className="sal-glass-pill">{house.photos.length} photos</span>
+                      <button
+                        type="button"
+                        onClick={(e) => handleCopyHouseLink(e, house.id)}
+                        className={`sal-copy-pill${isCopied ? " copied" : ""}`}
+                        aria-label={`Copy presentation link for ${house.name}`}
+                      >
+                        {isCopied ? <CheckIcon /> : <LinkIcon />}
+                        <span>{isCopied ? "Copied" : "Copy link"}</span>
+                      </button>
                     </div>
-                    <h2
-                      className="mt-1 text-2xl font-light text-white sm:text-3xl"
-                      style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-                    >
-                      {house.name}
-                    </h2>
-                    <p className="text-xs text-stone-300">{house.style}</p>
                   </div>
-                </div>
 
-                {/* Card Details */}
-                <div className="p-6">
-                  <p className="line-clamp-3 text-sm leading-relaxed text-stone-400">
-                    {house.summary}
-                  </p>
+                  <div className="sal-house-body">
+                    <div className="sal-house-eyebrow">
+                      <span>{house.suburb}</span>
+                      <span className="sal-house-ref">{house.refCode}</span>
+                    </div>
+                    <h2 className="sal-house-name">{house.name}</h2>
+                    <div className="sal-house-sub">{house.style}</div>
 
-                  {/* Feature Tags */}
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {house.features.slice(0, 6).map((f) => (
-                      <span
-                        key={f}
-                        className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-stone-300"
-                      >
-                        {f}
+                    <div className="sal-house-foot">
+                      <span className="sal-house-cta">
+                        Open presentation
+                        <ArrowRightIcon />
                       </span>
-                    ))}
+                      {savedCount > 0 && (
+                        <span className="sal-house-fav-note">
+                          <HeartFilledIcon />
+                          {savedCount} saved
+                        </span>
+                      )}
+                    </div>
                   </div>
-
-                  {/* Mini Thumbnail Strip Preview */}
-                  <div className="mt-5 grid grid-cols-4 gap-2">
-                    {house.photos.slice(1, 5).map((ph) => (
-                      <div
-                        key={ph.url}
-                        className="aspect-[16/10] overflow-hidden rounded-md bg-black/60"
-                      >
-                        <img
-                          src={ph.url}
-                          alt={ph.caption}
-                          loading="lazy"
-                          className="h-full w-full object-cover opacity-85 transition group-hover:opacity-100"
-                        />
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Footer CTA */}
-                  <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-                    <span className="text-[11px] uppercase tracking-[0.14em] text-stone-400">
-                      {house.representation}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.16em] text-amber-300 group-hover:text-amber-200">
-                      Open Full Dossier
-                      <ChevronRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         )}
+      </main>
 
-        {/* Homeowner Representation CTA */}
-        <div className="mt-16 rounded-2xl border border-amber-400/20 bg-gradient-to-r from-[#141923] via-[#11151C] to-[#141923] p-8 sm:p-10">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-amber-300">
-                <Sparkles className="h-3.5 w-3.5" />
-                List Your Cape Town Residence
+      {/* ---- Quiet Light Editorial Homeowner CTA & Footer ---- */}
+      <section className="sal-dossier" aria-label="List your Cape Town residence">
+        <div className="sal-wrap">
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 24,
+            }}
+          >
+            <div style={{ maxWidth: 640 }}>
+              <div className="sal-dossier-meta">
+                <span>List Your Cape Town Residence</span>
               </div>
-              <h3
-                className="mt-2 text-2xl font-light text-white sm:text-3xl"
-                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-              >
-                Own a Distinctive Private Residence in Cape Town?
-              </h3>
-              <p className="mt-2 text-sm text-stone-400">
+              <h2>Own a Distinctive Private Residence in Cape Town?</h2>
+              <p className="sal-dossier-summary" style={{ marginBottom: 0 }}>
                 SA Locations represents selected private homes strictly for vetted commercial film
                 and stills productions — with 100% upfront payment, verified production liability
                 insurance, and bespoke property protection protocols.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="sal-dossier-actions">
               <a
-                href="https://wa.me/27734921998?text=Hi%20Jardin%2C%20I%20would%20like%20to%20list%20my%20private%20house%20on%20the%20SA%20Locations%20House%20Database."
+                href="https://wa.me/27734921998?text=Hi%20Jardin%2C%20I%20would%20like%20to%20list%20my%20property%20with%20SA%20Locations%20Film%20%26%20Photography%20Locations."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-black transition hover:bg-amber-300"
+                className="sal-pill-btn"
               >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp Jardin
+                <MessageIcon />
+                <span>WhatsApp Jardin</span>
               </a>
               <a
-                href="mailto:jardin@salocations.com?subject=List%20My%20Property%20%E2%80%94%20SA%20Locations%20House%20Database"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-xs uppercase tracking-[0.16em] text-white transition hover:border-amber-400 hover:text-amber-300"
+                href="mailto:jardin@salocations.com?subject=List%20My%20Property%20%E2%80%94%20SA%20Locations%20Film%20%26%20Photography%20Locations"
+                className="sal-pill-outline"
               >
-                <Mail className="h-4 w-4" />
-                Email Portfolio
+                <MailIcon />
+                <span>Email Portfolio</span>
               </a>
             </div>
+          </div>
+
+          <div className="sal-dossier-foot">
+            <span>
+              SA Locations · Jardin Roestorff ({" "}
+              <a href="tel:+27734921998">+27 73 492 1998</a> ·{" "}
+              <a href="mailto:jardin@salocations.com">jardin@salocations.com</a> )
+            </span>
+            <span>
+              Only owner-authorised residences are published. Dates, rates and access remain
+              subject to owner approval.
+            </span>
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-white/10 py-8 text-center text-xs text-stone-500">
-        <p className="text-stone-300">
-          SA Locations · Jardin Roestorff (+27 73 492 1998 · jardin@salocations.com)
-        </p>
-        <p className="mt-1">
-          Only owner-authorised private residences are published in this database. All shoot dates,
-          rates, and crew access remain strictly subject to owner approval.
-        </p>
-      </footer>
-
-      {/* Cinema Dossier & Gallery Lightbox Modal */}
-      {activeHouse && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-6"
-          onClick={() => setActiveHouse(null)}
-        >
-          <div
-            className="relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0E1218]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <div>
-                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-amber-300">
-                  <span>{activeHouse.refCode}</span>
-                  <span>·</span>
-                  <span>{activeHouse.suburb}, Cape Town</span>
-                  <span className="hidden sm:inline">· Scouted Images Database</span>
-                </div>
-                <h2
-                  className="text-2xl font-light text-white"
-                  style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-                >
-                  {activeHouse.name}
-                </h2>
-              </div>
-              <button
-                onClick={() => setActiveHouse(null)}
-                aria-label="Close modal"
-                className="rounded-full border border-white/15 p-2 text-stone-300 transition hover:border-white hover:text-white"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            {/* Modal Scrollable Body */}
-            <div className="grid flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-12">
-              {/* Left: Photo Viewer + Filmstrip */}
-              <div className="flex flex-col bg-black p-4 lg:col-span-8">
-                {/* Photo Filter Toggle */}
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex gap-1.5">
-                    {(
-                      [
-                        ["all", `All Photos (${activeHouse.photos.length})`],
-                        [
-                          "hero",
-                          `Hero Gallery (${activeHouse.photos.filter((p) => p.type === "hero").length})`,
-                        ],
-                        [
-                          "technical",
-                          `Technical & Logistics (${activeHouse.photos.filter((p) => p.type === "technical").length})`,
-                        ],
-                      ] as const
-                    ).map(([key, label]) => (
-                      <button
-                        key={key}
-                        onClick={() => {
-                          setPhotoFilter(key);
-                          setPhotoIndex(0);
-                        }}
-                        className={`rounded-md px-3 py-1 text-[11px] uppercase tracking-[0.12em] transition ${
-                          photoFilter === key
-                            ? "bg-amber-400 font-medium text-black"
-                            : "bg-white/10 text-stone-300 hover:bg-white/20"
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                  <span className="text-xs text-stone-400">
-                    {modalPhotos.length ? `${photoIndex + 1} / ${modalPhotos.length}` : "0 / 0"}
-                  </span>
-                </div>
-
-                {/* Main Image Frame */}
-                {modalPhotos[photoIndex] && (
-                  <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-lg bg-zinc-950">
-                    <img
-                      src={modalPhotos[photoIndex].url}
-                      alt={modalPhotos[photoIndex].caption}
-                      className="h-full w-full object-contain"
-                    />
-                    {modalPhotos.length > 1 && (
-                      <>
-                        <button
-                          onClick={() =>
-                            setPhotoIndex(
-                              (i) => (i - 1 + modalPhotos.length) % modalPhotos.length
-                            )
-                          }
-                          aria-label="Previous photo"
-                          className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/70 p-2 text-white backdrop-blur transition hover:bg-amber-400 hover:text-black"
-                        >
-                          <ChevronLeft className="h-5 w-5" />
-                        </button>
-                        <button
-                          onClick={() => setPhotoIndex((i) => (i + 1) % modalPhotos.length)}
-                          aria-label="Next photo"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/70 p-2 text-white backdrop-blur transition hover:bg-amber-400 hover:text-black"
-                        >
-                          <ChevronRight className="h-5 w-5" />
-                        </button>
-                      </>
-                    )}
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent px-4 py-3">
-                      <p className="text-xs text-stone-100">
-                        {modalPhotos[photoIndex].caption}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {/* Thumbnail Filmstrip */}
-                <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-                  {modalPhotos.map((ph, idx) => (
-                    <button
-                      key={ph.url}
-                      onClick={() => setPhotoIndex(idx)}
-                      className={`relative h-14 w-24 shrink-0 overflow-hidden rounded border-2 transition ${
-                        idx === photoIndex
-                          ? "border-amber-400 opacity-100"
-                          : "border-transparent opacity-55 hover:opacity-90"
-                      }`}
-                    >
-                      <img
-                        src={ph.url}
-                        alt={ph.caption}
-                        className="h-full w-full object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right: Technical Production Dossier & Booking CTAs */}
-              <div className="flex flex-col justify-between border-t border-white/10 p-5 lg:col-span-4 lg:border-l lg:border-t-0">
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.2em] text-amber-300">
-                      Production Overview
-                    </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-stone-300">
-                      {activeHouse.summary}
-                    </p>
-                  </div>
-
-                  <div className="space-y-2 rounded-lg border border-white/10 bg-white/[0.03] p-3.5 text-xs">
-                    <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-amber-300">
-                      Technical Scouting Specs
-                    </div>
-                    <div>
-                      <span className="text-stone-500">Spaces: </span>
-                      <span className="text-stone-200">{activeHouse.specs.bedrooms}</span>
-                    </div>
-                    <div>
-                      <span className="text-stone-500">Parking: </span>
-                      <span className="text-stone-200">{activeHouse.specs.parking}</span>
-                    </div>
-                    <div>
-                      <span className="text-stone-500">Access: </span>
-                      <span className="text-stone-200">{activeHouse.specs.access}</span>
-                    </div>
-                    <div>
-                      <span className="text-stone-500">Lighting: </span>
-                      <span className="text-stone-200">{activeHouse.specs.lighting}</span>
-                    </div>
-                    <div>
-                      <span className="text-stone-500">Ideal Crew: </span>
-                      <span className="text-stone-200">{activeHouse.specs.crewSuitability}</span>
-                    </div>
-                    <div>
-                      <span className="text-stone-500">Protocol: </span>
-                      <span className="text-stone-200">{activeHouse.specs.specialNotes}</span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="text-[10px] uppercase tracking-[0.18em] text-stone-500">
-                      Key Shoot Spaces
-                    </div>
-                    <ul className="mt-1.5 space-y-1 text-xs text-stone-300">
-                      {activeHouse.rooms.map((rm) => (
-                        <li key={rm} className="flex items-start gap-1.5">
-                          <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-amber-400" />
-                          <span>{rm}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="mt-6 space-y-2 border-t border-white/10 pt-4">
-                  <a
-                    href={`https://wa.me/27734921998?text=${encodeURIComponent(
-                      `Hi Jardin, I'd like to check availability & rates for ${activeHouse.name} (${activeHouse.refCode}, ${activeHouse.suburb}) from the SA Locations House Database.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-black transition hover:bg-amber-300"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    WhatsApp Availability Check
-                  </a>
-                  <div className="grid grid-cols-2 gap-2">
-                    <a
-                      href={`mailto:jardin@salocations.com?subject=${encodeURIComponent(
-                        `Location Enquiry: ${activeHouse.name} (${activeHouse.refCode})`
-                      )}`}
-                      className="flex items-center justify-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-stone-200 transition hover:border-amber-400 hover:text-amber-300"
-                    >
-                      <Mail className="h-3.5 w-3.5" />
-                      Email Brief
-                    </a>
-                    <a
-                      href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-                        `Location Recce: ${activeHouse.name} (${activeHouse.suburb})`
-                      )}&details=${encodeURIComponent(
-                        `Technical recce request via SA Locations (Jardin Roestorff, +27 73 492 1998) for ${activeHouse.name} (${activeHouse.refCode}).`
-                      )}&location=${encodeURIComponent(
-                        `${activeHouse.suburb}, Cape Town`
-                      )}&add=jardin@salocations.com`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-stone-200 transition hover:border-amber-400 hover:text-amber-300"
-                    >
-                      <Calendar className="h-3.5 w-3.5" />
-                      Book Recce
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </main>
+    </div>
   );
 }

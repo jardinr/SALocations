@@ -160,7 +160,13 @@ const signature = [
     img: sigStargazing,
   },
   { title: "Creator Experience South Africa", tag: "Content & Brand", img: sigCreator },
-  { title: "Conservation Expedition", tag: "Wilderness Access", img: sigConservation },
+  {
+    title: "Conservation & Animal Encounters at Cornellskop",
+    tag: "Wilderness Access · Bot River, Overberg",
+    detail:
+      "Private, ethical animal encounters and conservation access at Cornellskop — a 118-hectare wildlife sanctuary in the Van der Stel Pass Valley home to rescued lions, cheetahs, zebras, giraffes, and indigenous Overberg wildlife.",
+    img: sigConservation,
+  },
 ];
 
 const droneVideos = [
@@ -300,7 +306,7 @@ function Nav() {
             Nomad
           </Link>
           <Link to="/scouted-images-database" className="hover:text-foreground transition">
-            House Locations
+            Film &amp; Photography Locations
           </Link>
           <a href="#drone-showcase" className="hover:text-foreground transition">
             Drone Reel
@@ -546,6 +552,11 @@ function Signature() {
                 <div>
                   <div className="eyebrow mb-3">{signature[active].tag}</div>
                   <div className="font-display text-2xl md:text-3xl">{signature[active].title}</div>
+                  {"detail" in signature[active] && signature[active].detail && (
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/85">
+                      {signature[active].detail}
+                    </p>
+                  )}
                 </div>
                 <div className="font-display text-sm text-gold">
                   {String(active + 1).padStart(2, "0")} /{" "}
