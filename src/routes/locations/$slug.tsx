@@ -47,7 +47,7 @@ export const Route = createFileRoute("/locations/$slug")({
     }
     const canonical = `https://www.salocations.com/locations/${house.id}`;
     const ogImage = `https://www.salocations.com${house.heroImage}`;
-    const description = `Film & Photography Location in ${house.suburb}, Cape Town. ${house.name} — ${house.style}. ${house.summary}`;
+    const description = `Film & Photography Location in ${house.suburb}, Western Cape. ${house.name} — ${house.style}. ${house.summary}`;
     return {
       meta: [
         { title: `${house.name} | SALocations` },

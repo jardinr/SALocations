@@ -27,6 +27,7 @@ const REGIONS = [
 ] as const;
 
 const FEATURE_FILTERS = [
+  "Private Gated Estate",
   "Ocean Views",
   "Mountain Views",
   "Pool",
@@ -124,6 +125,7 @@ function HouseLocationsDatabase() {
   const [selectedRegion, setSelectedRegion] = useState<string>("All Regions");
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [pageLinkCopied, setPageLinkCopied] = useState(false);
   const [favCounts, setFavCounts] = useState<Record<string, number>>({});
 
   // SSR-safe read of saved photo favourites per house
@@ -229,6 +231,31 @@ function HouseLocationsDatabase() {
     }, 2000);
   };
 
+  const handleCopyPageLink = async () => {
+    const url =
+      typeof window !== "undefined"
+        ? window.location.href
+        : "https://www.salocations.com/scouted-images-database";
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch {
+        // ignore
+      }
+      document.body.removeChild(ta);
+    }
+    setPageLinkCopied(true);
+    window.setTimeout(() => setPageLinkCopied(false), 2200);
+  };
+
   const hasFilters =
     query.trim().length > 0 ||
     selectedRegion !== "All Regions" ||
@@ -251,12 +278,26 @@ function HouseLocationsDatabase() {
 
           <div className="sal-header-actions">
             {totalSavedAcrossAll > 0 && (
-              <span className="sal-saved-btn" style={{ cursor: "default" }}>
+              <span className="sal-saved-btn sal-hide-mobile" style={{ cursor: "default" }}>
                 <HeartFilledIcon />
                 <span className="sal-saved-label">Saved</span>
                 <span className="sal-count">{totalSavedAcrossAll}</span>
               </span>
             )}
+            <button
+              type="button"
+              onClick={handleCopyPageLink}
+              className="sal-pill-outline"
+              aria-label="Copy locations directory link"
+            >
+              {pageLinkCopied ? <CheckIcon /> : <LinkIcon />}
+              <span className="sal-copy-page-desktop">
+                {pageLinkCopied ? "Link copied" : "Copy Locations Link"}
+              </span>
+              <span className="sal-copy-page-mobile">
+                {pageLinkCopied ? "Copied" : "Copy link"}
+              </span>
+            </button>
             <a
               href="https://wa.me/27734921998?text=Hi%20Jardin%2C%20I%20would%20like%20to%20enquire%20about%20a%20location%20from%20SA%20Locations%20Film%20%26%20Photography%20Locations."
               target="_blank"
@@ -433,6 +474,12 @@ function HouseLocationsDatabase() {
                     </div>
                     <h2 className="sal-house-name">{house.name}</h2>
                     <div className="sal-house-sub">{house.style}</div>
+                    <div className="sal-house-meta-row">
+                      <span className="sal-house-region">{house.region}</span>
+                      {house.features.includes("Private Gated Estate") && (
+                        <span className="sal-estate-badge">Private Estate</span>
+                      )}
+                    </div>
 
                     <div className="sal-house-foot">
                       <span className="sal-house-cta">

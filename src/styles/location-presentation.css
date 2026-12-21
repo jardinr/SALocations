@@ -190,6 +190,42 @@
   line-height: 1;
 }
 
+.sal-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 40px;
+  border: 1px solid var(--sal-circle-border);
+  background: transparent;
+  color: var(--sal-ink);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.sal-download-btn:hover {
+  border-color: var(--sal-gold);
+  background: rgba(251, 191, 36, 0.08);
+  color: var(--sal-gold-soft);
+}
+
+.sal-download-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.sal-download-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sal-copy-page-mobile {
+  display: none;
+}
+
 .sal-pill-btn {
   display: inline-flex;
   align-items: center;
@@ -1153,6 +1189,129 @@
   color: var(--sal-muted);
 }
 
+.sal-house-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.sal-house-region {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #78716c;
+}
+
+.sal-estate-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--sal-gold-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---- Two-Location Geographic Review Split ---- */
+.sal-review-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+
+.sal-review-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.sal-review-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--sal-border);
+  background: var(--sal-surface);
+  color: #d6d3d1;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.sal-review-anchor:hover {
+  border-color: var(--sal-gold);
+  background: rgba(251, 191, 36, 0.08);
+  color: var(--sal-gold-soft);
+}
+
+.sal-review-anchor svg {
+  width: 14px;
+  height: 14px;
+  color: var(--sal-gold);
+  flex-shrink: 0;
+}
+
+.sal-geo-section {
+  scroll-margin-top: 24px;
+  margin-bottom: 52px;
+}
+
+.sal-geo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--sal-border);
+  background: var(--sal-surface);
+}
+
+.sal-geo-banner-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sal-heading-ink);
+}
+
+.sal-geo-banner-left svg {
+  width: 14px;
+  height: 14px;
+  color: var(--sal-gold);
+}
+
+.sal-geo-estate-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--sal-gold-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .sal-house-foot {
   margin-top: 12px;
   padding-top: 12px;
@@ -1207,26 +1366,49 @@
   }
 }
 
+@media (max-width: 960px) {
+  .sal-review-split {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 760px) {
   .sal-header-inner {
-    height: 68px;
-    gap: 14px;
+    height: 64px;
+    gap: 8px;
   }
 
   .sal-brand {
-    font-size: clamp(19px, 5.2vw, 24px);
-    letter-spacing: 0.1em;
+    font-size: clamp(16px, 4.4vw, 20px);
+    letter-spacing: 0.06em;
+  }
+
+  .sal-header-actions {
+    gap: 6px;
   }
 
   .sal-header-divider,
-  .sal-back-link {
+  .sal-back-link,
+  .sal-hide-mobile {
     display: none;
   }
 
   .sal-saved-btn {
-    padding: 0 8px;
-    gap: 6px;
-    height: 38px;
+    padding: 0 7px;
+    gap: 4px;
+    height: 34px;
+  }
+
+  .sal-saved-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sal-count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    font-size: 11px;
   }
 
   .sal-saved-btn .sal-saved-label {
@@ -1238,10 +1420,51 @@
     clip: rect(0, 0, 0, 0);
   }
 
+  .sal-download-btn {
+    height: 34px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+
+  .sal-download-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sal-download-btn .sal-download-label {
+    font-size: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .sal-download-btn .sal-download-progress {
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sal-copy-page-desktop {
+    display: none;
+  }
+
+  .sal-copy-page-mobile {
+    display: inline;
+  }
+
+  .sal-pill-outline {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
   .sal-pill-btn {
-    height: 38px;
-    padding: 0 16px;
-    font-size: 12.5px;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 12px;
+    gap: 5px;
   }
 
   .sal-heading {

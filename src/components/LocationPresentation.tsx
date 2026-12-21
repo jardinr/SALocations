@@ -6,6 +6,7 @@ import {
   type HouseLocation,
   type HousePhoto,
 } from "@/data/houseLocations";
+import { downloadLocationZip } from "@/utils/zipDownload";
 import "@/styles/location-presentation.css";
 
 /* ---- Exact 11-oriole style minimal inline SVG icons (stroke-width 1.65) ---- */
@@ -142,6 +143,14 @@ function MessageIcon() {
   );
 }
 
+function DownloadIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+    </svg>
+  );
+}
+
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 interface LocationPresentationProps {
@@ -158,6 +167,11 @@ export function LocationPresentation({ house }: LocationPresentationProps) {
   const [compact, setCompact] = useState(false);
   const [favourites, setFavourites] = useState<string[]>([]);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [downloadState, setDownloadState] = useState<{
+    active: boolean;
+    done: number;
+    total: number;
+  } | null>(null);
 
   // Lightbox state
   const [viewerList, setViewerList] = useState<HousePhoto[] | null>(null);
@@ -175,6 +189,7 @@ export function LocationPresentation({ house }: LocationPresentationProps) {
     setViewerList(null);
     setIsPlaying(false);
     setLinkCopied(false);
+    setDownloadState(null);
   }, [house.id]);
 
   // SSR-safe localStorage hydration
@@ -218,11 +233,15 @@ export function LocationPresentation({ house }: LocationPresentationProps) {
     return ["All photos", ...presentCats, "Favourites"];
   }, [orderedPhotos]);
 
-  // Active grid selection (offset All photos by 3 so hero bento shots move to end)
+  // Active grid selection (offset All photos by 3 so hero bento shots move after body photos,
+  // while keeping technical/driveway exterior shots as the very last photos)
   const selection = useMemo(() => {
     if (activeFilter === "All photos") {
       if (orderedPhotos.length <= 3) return orderedPhotos;
-      return [...orderedPhotos.slice(3), ...orderedPhotos.slice(0, 3)];
+      const top3 = orderedPhotos.slice(0, 3);
+      const restHero = orderedPhotos.slice(3).filter((p) => p.type !== "technical");
+      const restTech = orderedPhotos.slice(3).filter((p) => p.type === "technical");
+      return [...restHero, ...top3, ...restTech];
     }
     if (activeFilter === "Favourites") {
       return orderedPhotos.filter((p) => favourites.includes(p.url));
@@ -390,6 +409,20 @@ export function LocationPresentation({ house }: LocationPresentationProps) {
     window.setTimeout(() => setLinkCopied(false), 2200);
   };
 
+  const handleDownloadAll = async () => {
+    if (downloadState?.active) return;
+    setDownloadState({ active: true, done: 0, total });
+    try {
+      await downloadLocationZip(house, orderedPhotos, (done, tot) => {
+        setDownloadState({ active: true, done, total: tot });
+      });
+    } catch (err) {
+      console.error("Failed to build location ZIP download:", err);
+    } finally {
+      setDownloadState(null);
+    }
+  };
+
   const activeViewerPhoto = viewerList ? viewerList[viewerIndex] : null;
 
   return (
@@ -423,6 +456,24 @@ export function LocationPresentation({ house }: LocationPresentationProps) {
 
             <button
               type="button"
+              className="sal-download-btn"
+              onClick={handleDownloadAll}
+              disabled={Boolean(downloadState?.active)}
+              title={`Download all ${total} photos (ZIP)`}
+              aria-label={
+                downloadState?.active
+                  ? `Preparing ZIP ${downloadState.done} of ${downloadState.total}`
+                  : `Download all ${total} photos`
+              }
+            >
+              <DownloadIcon />
+              <span className={downloadState?.active ? "sal-download-progress" : "sal-download-label"}>
+                {downloadState?.active ? `${downloadState.done}/${downloadState.total}` : "Download all"}
+              </span>
+            </button>
+
+            <button
+              type="button"
               id="sal-show"
               className="sal-pill-btn"
               onClick={() => openViewer(orderedPhotos, featureIndex, true)}
@@ -440,7 +491,7 @@ export function LocationPresentation({ house }: LocationPresentationProps) {
           <div className="sal-heading-left">
             <div className="sal-location">
               <PinIcon />
-              <span>{house.suburb}, Western Cape, South Africa</span>
+              <span>{house.suburb} · {house.region}, Western Cape</span>
             </div>
             <h1>{house.name}</h1>
           </div>
@@ -681,6 +732,20 @@ export function LocationPresentation({ house }: LocationPresentationProps) {
                 <button type="button" onClick={handleCopyLink} className="sal-pill-outline">
                   {linkCopied ? <CheckIcon /> : <LinkIcon />}
                   <span>{linkCopied ? "Link copied" : "Copy link"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadAll}
+                  disabled={Boolean(downloadState?.active)}
+                  className="sal-pill-outline"
+                  title={`Download all ${total} photos (ZIP)`}
+                >
+                  <DownloadIcon />
+                  <span>
+                    {downloadState?.active
+                      ? `Preparing ZIP (${downloadState.done}/${downloadState.total})…`
+                      : "Download all (ZIP)"}
+                  </span>
                 </button>
               </div>
             </div>
