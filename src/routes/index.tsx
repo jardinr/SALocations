@@ -32,6 +32,7 @@ import expBellaEv from "@/assets/exp-bellaev.jpg";
 import heroBokaapPano from "@/assets/hero-bokaap-pano.jpg";
 
 import antHero from "@/assets/ant-hero.jpg";
+import { SiteNav } from "@/components/SiteNav";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
@@ -246,7 +247,7 @@ const testimonials = [
 function Index() {
   return (
     <div className="bg-background text-foreground">
-      <Nav />
+      <SiteNav isHome />
       <Hero />
       <About />
       <Services />
@@ -263,72 +264,6 @@ function Index() {
       <Footer />
       <WhatsAppFloat />
     </div>
-  );
-}
-
-function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? "backdrop-blur-md bg-background/70 border-b border-border" : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 md:px-12">
-        <a href="#top" className="flex items-baseline gap-3">
-          <span className="font-display text-2xl tracking-[0.18em] text-foreground">
-            SALocations
-          </span>
-          <span className="hidden text-[10px] tracking-[0.35em] text-gold uppercase sm:inline">
-            South Africa
-          </span>
-        </a>
-
-        <nav className="hidden items-center gap-6 text-xs tracking-[0.2em] uppercase text-muted-foreground lg:flex">
-          <a href="#about" className="hover:text-foreground transition">
-            About
-          </a>
-          <a href="#services" className="hover:text-foreground transition">
-            Services
-          </a>
-          <a href="#experiences" className="hover:text-foreground transition">
-            Experiences
-          </a>
-          <Link
-            to="/digital-nomad-concierge-cape-town"
-            className="hover:text-foreground transition"
-          >
-            Nomad
-          </Link>
-          <Link to="/scouted-images-database" className="hover:text-foreground transition">
-            Film &amp; Photography Locations
-          </Link>
-          <a href="#drone-showcase" className="hover:text-foreground transition">
-            Drone Reel
-          </a>
-          <a href="#antarctic" className="hover:text-foreground transition">
-            Antarctic
-          </a>
-          <a href="#contact" className="hover:text-foreground transition">
-            Contact
-          </a>
-        </nav>
-        <a
-          href="#contact"
-          className="group inline-flex items-center gap-2 border border-gold/60 px-4 py-2 text-[10px] tracking-[0.3em] uppercase text-gold hover:bg-gold hover:text-background transition"
-        >
-          Enquire
-          <span aria-hidden className="transition group-hover:translate-x-1">
-            →
-          </span>
-        </a>
-      </div>
-    </header>
   );
 }
 
@@ -349,7 +284,7 @@ function Hero() {
         <div className="max-w-4xl fade-up">
           <div className="mb-6 flex items-center gap-4">
             <span className="h-px w-16 bg-gold" />
-            <span className="eyebrow">South Africa · Est. Cape Town</span>
+            <span className="eyebrow">Base · Hout Bay, Cape Town · South Africa</span>
           </div>
           <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-[6.5rem]">
             Experience South Africa
@@ -366,14 +301,13 @@ function Hero() {
               className="inline-flex items-center gap-3 bg-gold px-7 py-4 text-[11px] tracking-[0.3em] uppercase text-background hover:bg-gold-soft transition"
             >
               Plan Your Experience
-              <span aria-hidden>→</span>
             </a>
-            <a
-              href="#experiences"
+            <Link
+              to="/pricelist"
               className="inline-flex items-center gap-3 border border-border px-7 py-4 text-[11px] tracking-[0.3em] uppercase text-foreground hover:border-gold hover:text-gold transition"
             >
-              Signature Journeys
-            </a>
+              Pricelist (POA)
+            </Link>
           </div>
         </div>
       </div>
@@ -401,7 +335,7 @@ function About() {
           </div>
           <div className="md:col-span-7 md:col-start-6 space-y-6 text-base leading-relaxed text-muted-foreground md:text-lg">
             <p>
-              SAL is a Cape Town based Destination Experience & Marketing Company that designs,
+              SAL is a Hout Bay, Cape Town based Destination Experience &amp; Marketing Company that designs,
               delivers and markets extraordinary South African experiences.
             </p>
             <p>
@@ -662,7 +596,7 @@ function Antarctic() {
           <div className="md:col-span-6">
             <div className="mb-6 flex items-center gap-4">
               <span className="h-px w-10 bg-gold" />
-              <span className="eyebrow">New Frontier · Antarctica</span>
+              <span className="eyebrow">Experiences · Antarctica Expeditions</span>
             </div>
             <h2 className="font-display text-4xl leading-[1.05] md:text-6xl">
               From Cape Town
@@ -710,9 +644,6 @@ function Antarctic() {
                   className="mt-8 inline-flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase text-gold hover:text-gold-soft transition"
                 >
                   Enquire
-                  <span aria-hidden className="transition group-hover:translate-x-1">
-                    →
-                  </span>
                 </a>
               </div>
             </article>
@@ -1334,18 +1265,18 @@ function CTA() {
           engagement or a bespoke expedition, SAL will design and deliver it.
         </p>
         <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-3 bg-gold px-8 py-4 text-[11px] tracking-[0.3em] uppercase text-background hover:bg-gold-soft transition"
-          >
-            Plan Your Experience →
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-3 border border-border px-8 py-4 text-[11px] tracking-[0.3em] uppercase text-foreground hover:border-gold hover:text-gold transition"
-          >
-            Partner With SAL
-          </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-3 bg-gold px-8 py-4 text-[11px] tracking-[0.3em] uppercase text-background hover:bg-gold-soft transition"
+            >
+              Plan Your Experience
+            </a>
+            <Link
+              to="/pricelist"
+              className="inline-flex items-center gap-3 border border-border px-8 py-4 text-[11px] tracking-[0.3em] uppercase text-foreground hover:border-gold hover:text-gold transition"
+            >
+              View Pricelist (POA)
+            </Link>
         </div>
       </div>
     </section>
@@ -1415,10 +1346,10 @@ function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="eyebrow mb-2">Location</dt>
+              <dt className="eyebrow mb-2">Base</dt>
               <dd>
                 <span className="text-foreground">
-                  Cape Town, South Africa
+                  Hout Bay, Cape Town, South Africa
                 </span>
               </dd>
             </div>
@@ -1568,7 +1499,7 @@ function Contact() {
             type="submit"
             className="inline-flex items-center gap-3 bg-gold px-8 py-4 text-[11px] tracking-[0.3em] uppercase text-background hover:bg-gold-soft transition"
           >
-            {sent ? "Opening your mail…" : "Send Enquiry →"}
+            {sent ? "Opening your mail…" : "Send Enquiry"}
           </button>
         </form>
       </div>
@@ -1578,12 +1509,12 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="border-t border-border bg-background py-14">
+    <footer className="border-t border-border bg-background pt-14 pb-28 lg:py-14">
       <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-6 px-6 md:flex-row md:px-12">
         <div className="flex items-baseline gap-3">
           <span className="font-display text-xl tracking-[0.2em]">SAL</span>
           <span className="text-[10px] tracking-[0.35em] uppercase text-muted-foreground">
-            Salocations · Cape Town
+            Salocations · Hout Bay, Cape Town
           </span>
         </div>
 

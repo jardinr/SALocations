@@ -4,6 +4,7 @@ import heroImg from "@/assets/dn-hero.jpg";
 import accomImg from "@/assets/dn-accom.jpg";
 import coworkingImg from "@/assets/dn-coworking.jpg";
 import lifestyleImg from "@/assets/dn-lifestyle.jpg";
+import { SiteNav } from "@/components/SiteNav";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Home, PlaneLanding, Wifi, Laptop, Car, Wrench, MapPin, Coffee, Camera, Compass, Users, ShieldCheck } from "lucide-react";
 
@@ -280,7 +281,7 @@ const process = [
 function DigitalNomadPage() {
   return (
     <div className="bg-background text-foreground">
-      <Nav />
+      <SiteNav />
       <Hero />
       <Intro />
       <Services />
@@ -295,60 +296,6 @@ function DigitalNomadPage() {
       <Footer />
       <WhatsAppFloat />
     </div>
-  );
-}
-
-function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? "backdrop-blur-md bg-background/70 border-b border-border" : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 md:px-12">
-        <Link to="/" className="flex items-baseline gap-3">
-          <span className="font-display text-2xl tracking-[0.18em] text-foreground">
-            SALocations
-          </span>
-          <span className="hidden text-[10px] tracking-[0.35em] text-gold uppercase sm:inline">
-            South Africa
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-10 text-xs tracking-[0.2em] uppercase text-muted-foreground md:flex">
-          <a href="#about" className="hover:text-foreground transition">
-            About
-          </a>
-          <a href="#services" className="hover:text-foreground transition">
-            Services
-          </a>
-          <a href="#process" className="hover:text-foreground transition">
-            How It Works
-          </a>
-          <a href="#pricing" className="hover:text-foreground transition">
-            Pricing
-          </a>
-          <a href="#contact" className="hover:text-foreground transition">
-            Contact
-          </a>
-        </nav>
-        <a
-          href="#contact"
-          className="group inline-flex items-center gap-2 border border-gold/60 px-4 py-2 text-[10px] tracking-[0.3em] uppercase text-gold hover:bg-gold hover:text-background transition"
-        >
-          Enquire
-          <span aria-hidden className="transition group-hover:translate-x-1">
-            Ã¢â€ â€™
-          </span>
-        </a>
-      </div>
-    </header>
   );
 }
 
@@ -385,7 +332,6 @@ function Hero() {
               className="inline-flex items-center gap-3 bg-gold px-7 py-4 text-[11px] tracking-[0.3em] uppercase text-background hover:bg-gold-soft transition"
             >
               Plan Your Arrival
-              <span aria-hidden>Ã¢â€ â€™</span>
             </a>
             <a
               href="https://wa.me/27734921998"
@@ -444,7 +390,7 @@ function Intro() {
         <div className="mt-24 grid grid-cols-2 gap-8 border-t border-border pt-12 md:grid-cols-4 md:gap-12">
           {[
             ["2,300+", "Annual sunshine hours"],
-            ["30+", "Laptop-friendly cafÃƒÂ©s"],
+            ["30+", "Laptop-friendly cafés"],
             ["12", "Neighbourhoods scouted"],
             ["48hrs", "Typical full setup time"],
           ].map(([n, l]) => (
@@ -642,7 +588,7 @@ function WhySAL() {
             The local advantage you can't book online.
           </h2>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-            I don't just arrange things Ã¢â‚¬â€ I remove friction. My background in production, security
+            I don't just arrange things — I remove friction. My background in production, security
             and logistics means problems get solved before you know they exist.
           </p>
         </div>
@@ -701,7 +647,7 @@ function Pricing() {
                 "WhatsApp support",
                 "Maintenance coordination",
                 "Local recommendations",
-                "Coworking & cafÃƒÂ© curation",
+                "Coworking & café curation",
                 "Weekend adventure planning",
               ],
               cta: "Enquire",
@@ -749,15 +695,23 @@ function Pricing() {
                     : "border border-border text-foreground hover:border-gold hover:text-gold"
                 }`}
               >
-                {plan.cta} Ã¢â€ â€™
+                {plan.cta}
               </a>
             </div>
           ))}
         </div>
 
-        <p className="mt-12 text-center text-sm text-muted-foreground">
-          Pricing is tailored to your stay length and needs. Send a message for a personal quote.
-        </p>
+        <div className="mt-12 flex flex-col items-center gap-5 text-center">
+          <p className="text-sm text-muted-foreground">
+            All packages are <strong className="font-medium text-foreground">POA</strong> (Price on Application), tailored to your stay length and production needs.
+          </p>
+          <Link
+            to="/pricelist"
+            className="inline-flex items-center justify-center rounded-full border border-gold/60 px-7 py-3 text-[11px] font-medium tracking-[0.22em] uppercase text-gold hover:bg-gold hover:text-background transition"
+          >
+            View Full Pricelist (POA)
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -786,7 +740,7 @@ function CTA() {
             href="#contact"
             className="inline-flex items-center gap-3 bg-gold px-8 py-4 text-[11px] tracking-[0.3em] uppercase text-background hover:bg-gold-soft transition"
           >
-            Send Your Brief Ã¢â€ â€™
+            Send Your Brief
           </a>
           <a
             href="https://wa.me/27734921998"
@@ -879,7 +833,7 @@ function Contact() {
                 >
                   @salocations
                 </a>
-                <span className="text-border">Ã‚Â·</span>
+                <span className="text-border">·</span>
                 <a
                   href="https://instagram.com/capetowncompanion"
                   target="_blank"
@@ -892,7 +846,7 @@ function Contact() {
             </div>
             <div>
               <dt className="eyebrow mb-2">Base</dt>
-              <dd className="text-foreground">Cape Town, South Africa</dd>
+              <dd className="text-foreground">Hout Bay, Cape Town, South Africa</dd>
             </div>
           </dl>
         </div>
@@ -906,7 +860,7 @@ function Contact() {
             const email = data.get("email");
             const arrival = data.get("arrival");
             const message = data.get("message");
-            const subject = encodeURIComponent(`Digital Nomad Concierge Cape Town Ã¢â‚¬â€ ${name ?? ""}`);
+            const subject = encodeURIComponent(`Digital Nomad Concierge Cape Town — ${name ?? ""}`);
             const body = encodeURIComponent(
               `Name: ${name}\nEmail: ${email}\nArrival / dates: ${arrival}\n\n${message}`,
             );
@@ -949,7 +903,7 @@ function Contact() {
             type="submit"
             className="inline-flex items-center gap-3 bg-gold px-8 py-4 text-[11px] tracking-[0.3em] uppercase text-background hover:bg-gold-soft transition"
           >
-            {sent ? "Opening your mailÃ¢â‚¬Â¦" : "Send Enquiry Ã¢â€ â€™"}
+            {sent ? "Opening your mail…" : "Send Enquiry"}
           </button>
         </form>
       </div>
@@ -1090,16 +1044,16 @@ function CreatorFAQ() {
 
 function Footer() {
   return (
-    <footer className="border-t border-border bg-background py-14">
+    <footer className="border-t border-border bg-background pt-14 pb-28 lg:py-14">
       <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-6 px-6 md:flex-row md:px-12">
         <Link to="/" className="flex items-baseline gap-3">
           <span className="font-display text-xl tracking-[0.2em]">SAL</span>
           <span className="text-[10px] tracking-[0.35em] uppercase text-muted-foreground">
-            Salocations Ã‚Â· Cape Town
+            SALocations · Hout Bay, Cape Town
           </span>
         </Link>
         <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground">
-          Ã‚Â© {new Date().getFullYear()} SALocations Ã‚Â· Destination Experience & Marketing
+          © {new Date().getFullYear()} SALocations · Destination Experience &amp; Marketing
         </p>
       </div>
     </footer>

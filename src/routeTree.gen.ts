@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DigitalNomadConciergeCapeTownRouteImport } from './routes/digital-nomad-concierge-cape-town'
 import { Route as EventPlanningRouteImport } from './routes/event-planning'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PricelistRouteImport } from './routes/pricelist'
 import { Route as ScoutedImagesDatabaseRouteImport } from './routes/scouted-images-database'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
@@ -39,6 +40,11 @@ const EventPlanningRoute = EventPlanningRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricelistRoute = PricelistRouteImport.update({
+  id: '/pricelist',
+  path: '/pricelist',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScoutedImagesDatabaseRoute = ScoutedImagesDatabaseRouteImport.update({
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/digital-nomad-concierge-cape-town': typeof DigitalNomadConciergeCapeTownRoute
   '/event-planning': typeof EventPlanningRoute
   '/mcp': typeof McpRoute
+  '/pricelist': typeof PricelistRoute
   '/scouted-images-database': typeof ScoutedImagesDatabaseRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/digital-nomad-concierge-cape-town': typeof DigitalNomadConciergeCapeTownRoute
   '/event-planning': typeof EventPlanningRoute
   '/mcp': typeof McpRoute
+  '/pricelist': typeof PricelistRoute
   '/scouted-images-database': typeof ScoutedImagesDatabaseRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/digital-nomad-concierge-cape-town': typeof DigitalNomadConciergeCapeTownRoute
   '/event-planning': typeof EventPlanningRoute
   '/mcp': typeof McpRoute
+  '/pricelist': typeof PricelistRoute
   '/scouted-images-database': typeof ScoutedImagesDatabaseRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/digital-nomad-concierge-cape-town'
     | '/event-planning'
     | '/mcp'
+    | '/pricelist'
     | '/scouted-images-database'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/digital-nomad-concierge-cape-town'
     | '/event-planning'
     | '/mcp'
+    | '/pricelist'
     | '/scouted-images-database'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/digital-nomad-concierge-cape-town'
     | '/event-planning'
     | '/mcp'
+    | '/pricelist'
     | '/scouted-images-database'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -156,6 +168,7 @@ export interface RootRouteChildren {
   DigitalNomadConciergeCapeTownRoute: typeof DigitalNomadConciergeCapeTownRoute
   EventPlanningRoute: typeof EventPlanningRoute
   McpRoute: typeof McpRoute
+  PricelistRoute: typeof PricelistRoute
   ScoutedImagesDatabaseRoute: typeof ScoutedImagesDatabaseRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricelist': {
+      id: '/pricelist'
+      path: '/pricelist'
+      fullPath: '/pricelist'
+      preLoaderRoute: typeof PricelistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/scouted-images-database': {
@@ -244,6 +264,7 @@ const rootRouteChildren: RootRouteChildren = {
   DigitalNomadConciergeCapeTownRoute: DigitalNomadConciergeCapeTownRoute,
   EventPlanningRoute: EventPlanningRoute,
   McpRoute: McpRoute,
+  PricelistRoute: PricelistRoute,
   ScoutedImagesDatabaseRoute: ScoutedImagesDatabaseRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
