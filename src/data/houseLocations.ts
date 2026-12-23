@@ -766,7 +766,6 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       { url: "/locations/houses/west-lodge/14-timber-walkin-ensuite-bath.jpg", caption: "Timber vanity en-suite bathroom with glass walk-in rain shower", type: "hero", category: "Bathrooms" },
       { url: "/locations/houses/west-lodge/15-botanical-courtyard-bench.jpg", caption: "Stone-walled sheltered botanical courtyard with custom timber bench", type: "hero", category: "Exterior" },
       { url: "/locations/houses/west-lodge/16-stone-steps-garden-patio.jpg", caption: "Rustic sandstone garden steps leading down to shaded bistro courtyard", type: "hero", category: "Exterior" },
-      { url: "/locations/houses/west-lodge/17-scarborough-beach-headland-view.jpg", caption: "Unobstructed coastal vista of Scarborough beach, reef & southern headland", type: "hero", category: "Exterior" },
       { url: "/locations/houses/west-lodge/18-tech-entrance-porthole-facade.jpg", caption: "Technical Scout: Lodge entrance facade showing signature round porthole window & levels", type: "technical", category: "Technical" },
       { url: "/locations/houses/west-lodge/19-tech-hillside-steps-access.jpg", caption: "Technical Scout: Hillside stepped entry path from arrival gate up to main lodge", type: "technical", category: "Technical" },
     ],
