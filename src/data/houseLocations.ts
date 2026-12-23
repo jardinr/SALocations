@@ -44,7 +44,8 @@ export interface HouseLocation {
     | "Architectural Forest Stilt Retreat"
     | "Iconic Mid-Century Modernist Landmark"
     | "Private Gated Winelands Estate Villa"
-    | "Private Gated Coastal Eco-Estate Villa";
+    | "Private Gated Coastal Eco-Estate Villa"
+    | "Coastal Hillside Glass & Timber Retreat";
   representation: string;
   scope: string;
   summary: string;
@@ -707,6 +708,67 @@ export const HOUSE_LOCATIONS: HouseLocation[] = [
       { url: "/locations/houses/11-oriole/07.jpg", caption: "Terrace and lawn", type: "hero", category: "Exterior" },
       { url: "/locations/houses/11-oriole/10.jpg", caption: "Garden trees", type: "hero", category: "Exterior" },
       { url: "/locations/houses/11-oriole/00.jpg", caption: "Driveway and garage", type: "technical", category: "Technical" },
+    ],
+  },
+  {
+    id: "west-lodge",
+    refCode: "SAL-WST-12",
+    name: "West Lodge",
+    suburb: "Scarborough",
+    region: "Hout Bay / Peninsula",
+    style: "Coastal Hillside Glass & Timber Retreat",
+    representation: "Private Residence Film & Stills Representation",
+    scope: "Commercial Film & Photography Only",
+    summary:
+      "Elevated coastal hillside retreat perched at 108 Hilltop Street above Scarborough village (12 km from Cape Point Nature Reserve). Features sweeping 180-degree Atlantic Ocean and mountain views, a glass-front open-plan stone-and-timber living hall, carved natural rock-face interiors, the signature oversized round porthole window in the Dock Room, a sunken sunset deck, coastal firepit, covered outdoor bar, 5 en-suite bedrooms including the private two-storey Heavenly House chalet, and authentic Southern Peninsula coastal backdrops.",
+    heroImage: "/locations/houses/west-lodge/01-hero-terrace-scarborough-ocean.jpg",
+    features: [
+      "Ocean Views",
+      "Mountain Views",
+      "Double-Volume Glass",
+      "Rooftop / Terrace",
+      "Forest / Nature Retreat",
+      "Fine Art Interiors",
+      "Firepit & Outdoor Bar",
+    ],
+    rooms: [
+      "Sunken ocean-view deck & coastal firepit overlooking Scarborough village",
+      "Glass-front open-plan stone-and-timber main lounge & dining hall",
+      "Open-plan slate & timber kitchens (main house & Heavenly House chalet)",
+      "Dock Room suite with oversized round ocean window, fireplace & private courtyard",
+      "Covered outdoor bar lounge & stone-stepped botanical courtyard",
+      "Upstairs library/workspace & TV lounge backed by illuminated carved rock face",
+      "5 en-suite ocean- & garden-view bedrooms including elevated two-storey Heavenly House chalet",
+      "Sculptural carved rock-face & timber walk-in en-suite bathrooms",
+    ],
+    specs: {
+      bedrooms: "5 En-Suite Bedrooms (Dock, Deck, Portside, Starboard & Heavenly House 2-Storey Chalet)",
+      parking: "On-property parking limited to a maximum of 3 vehicles total; larger unit trucks must stage off-site with shuttle transfers",
+      access: "Hillside stairs-only access from entry up to main lodge & Heavenly House (no lift or step-free entry; plan compact grip/lighting load-in)",
+      lighting: "Expansive 180° west-facing Atlantic Ocean & mountain daylight with dramatic golden-hour sunsets across the sunken deck",
+      crewSuitability: "Best suited to boutique fashion stills, architectural/editorial shoots, luxury lifestyle TVCs & small-to-medium crews (10–25 pax)",
+      specialNotes: "Situated at 108 Hilltop Street, Scarborough (12 km from Cape Point Nature Reserve). Prior written owner approval required; ideal for 'Shoot & Stay' retreats (sleeps up to 10, ages 12+).",
+    },
+    photos: [
+      { url: "/locations/houses/west-lodge/01-hero-terrace-scarborough-ocean.jpg", caption: "Hero elevation: Sunken terrace & stone walls overlooking Scarborough & Atlantic Ocean", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/west-lodge/02-main-stone-timber-lounge.jpg", caption: "Main open-plan stone & timber lounge with leather seating, wood stove & staircase", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/west-lodge/03-open-plan-dining-kitchen.jpg", caption: "Open-plan dining hall & contemporary slate kitchen beneath timber mezzanine", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/west-lodge/04-coastal-firepit-overlook.jpg", caption: "Elevated coastal firepit terrace sweeping across Scarborough village & bay", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/west-lodge/05-covered-outdoor-bar-deck.jpg", caption: "Covered outdoor bar & ocean-facing lounge deck with mountain backdrop", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/west-lodge/06-sunset-deck-louvre-doors.jpg", caption: "Golden-hour sunset deck with folding timber louvre doors & glass corner", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/west-lodge/07-round-window-dock-room.jpg", caption: "Signature Dock Room reading corner with oversized round ocean window & wood stove", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/west-lodge/08-timber-staircase-stone-hallway.jpg", caption: "Feature natural stone wall hallway & floating timber staircase", type: "hero", category: "Living areas" },
+      { url: "/locations/houses/west-lodge/09-kitchen-island-bar-stools.jpg", caption: "Timber-topped kitchen island & pendant-lit counter with beamed ceiling", type: "hero", category: "Kitchen" },
+      { url: "/locations/houses/west-lodge/10-seaview-master-bedroom.jpg", caption: "Sea-view master suite with exposed timber beams & panoramic coastal window seat", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/west-lodge/11-garden-window-bedroom.jpg", caption: "Sunlit guest bedroom with dual steel-framed garden-facing windows", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/west-lodge/12-timber-guest-bedroom.jpg", caption: "Spacious guest suite with warm timber headboard & bespoke finishes", type: "hero", category: "Bedrooms" },
+      { url: "/locations/houses/west-lodge/13-rockface-ensuite-bathroom.jpg", caption: "Sculptural en-suite bathroom framed against natural carved rock face", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/west-lodge/14-timber-walkin-ensuite-bath.jpg", caption: "Timber vanity en-suite bathroom with glass walk-in rain shower", type: "hero", category: "Bathrooms" },
+      { url: "/locations/houses/west-lodge/15-botanical-courtyard-bench.jpg", caption: "Stone-walled sheltered botanical courtyard with custom timber bench", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/west-lodge/16-stone-steps-garden-patio.jpg", caption: "Rustic sandstone garden steps leading down to shaded bistro courtyard", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/west-lodge/17-scarborough-beach-headland-view.jpg", caption: "Unobstructed coastal vista of Scarborough beach, reef & southern headland", type: "hero", category: "Exterior" },
+      { url: "/locations/houses/west-lodge/18-tech-entrance-porthole-facade.jpg", caption: "Technical Scout: Lodge entrance facade showing signature round porthole window & levels", type: "technical", category: "Technical" },
+      { url: "/locations/houses/west-lodge/19-tech-hillside-steps-access.jpg", caption: "Technical Scout: Hillside stepped entry path from arrival gate up to main lodge", type: "technical", category: "Technical" },
     ],
   },
 ];
