@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiInfoRouteImport } from './routes/ai-info'
 import { Route as DigitalNomadConciergeCapeTownRouteImport } from './routes/digital-nomad-concierge-cape-town'
 import { Route as EventPlanningRouteImport } from './routes/event-planning'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -24,6 +25,11 @@ import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiInfoRoute = AiInfoRouteImport.update({
+  id: '/ai-info',
+  path: '/ai-info',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DigitalNomadConciergeCapeTownRoute =
@@ -83,6 +89,7 @@ const Char91DotmcpChar93InvokeToolToolRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-info': typeof AiInfoRoute
   '/digital-nomad-concierge-cape-town': typeof DigitalNomadConciergeCapeTownRoute
   '/event-planning': typeof EventPlanningRoute
   '/mcp': typeof McpRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-info': typeof AiInfoRoute
   '/digital-nomad-concierge-cape-town': typeof DigitalNomadConciergeCapeTownRoute
   '/event-planning': typeof EventPlanningRoute
   '/mcp': typeof McpRoute
@@ -110,6 +118,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-info': typeof AiInfoRoute
   '/digital-nomad-concierge-cape-town': typeof DigitalNomadConciergeCapeTownRoute
   '/event-planning': typeof EventPlanningRoute
   '/mcp': typeof McpRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ai-info'
     | '/digital-nomad-concierge-cape-town'
     | '/event-planning'
     | '/mcp'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ai-info'
     | '/digital-nomad-concierge-cape-town'
     | '/event-planning'
     | '/mcp'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ai-info'
     | '/digital-nomad-concierge-cape-town'
     | '/event-planning'
     | '/mcp'
@@ -165,6 +177,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiInfoRoute: typeof AiInfoRoute
   DigitalNomadConciergeCapeTownRoute: typeof DigitalNomadConciergeCapeTownRoute
   EventPlanningRoute: typeof EventPlanningRoute
   McpRoute: typeof McpRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-info': {
+      id: '/ai-info'
+      path: '/ai-info'
+      fullPath: '/ai-info'
+      preLoaderRoute: typeof AiInfoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/digital-nomad-concierge-cape-town': {
@@ -261,6 +281,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiInfoRoute: AiInfoRoute,
   DigitalNomadConciergeCapeTownRoute: DigitalNomadConciergeCapeTownRoute,
   EventPlanningRoute: EventPlanningRoute,
   McpRoute: McpRoute,

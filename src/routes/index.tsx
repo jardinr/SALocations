@@ -1457,9 +1457,16 @@ function Contact() {
             const data = new FormData(e.currentTarget);
             const name = data.get("name");
             const email = data.get("email");
+            const interest = data.get("interest");
+            const source = data.get("source");
+            const aiPrompt = data.get("aiPrompt");
             const message = data.get("message");
             const subject = encodeURIComponent(`SAL enquiry — ${name ?? ""}`);
-            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+            const body = encodeURIComponent(
+              `Name: ${name}\nEmail: ${email}${interest ? `\nInterest: ${interest}` : ""}${
+                source ? `\nHow did you find us: ${source}` : ""
+              }${aiPrompt ? `\nAI Prompt Used: ${aiPrompt}` : ""}\n\n${message}`
+            );
             window.location.href = `mailto:jardin@salocations.com?subject=${subject}&body=${body}`;
             setSent(true);
           }}
@@ -1483,6 +1490,40 @@ function Contact() {
               />
             </div>
           ))}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+              <label className="eyebrow mb-3 block" htmlFor="source">
+                How did you find us?
+              </label>
+              <select
+                id="source"
+                name="source"
+                defaultValue=""
+                className="w-full border-b border-border bg-background py-3 text-foreground outline-none transition focus:border-gold"
+              >
+                <option value="">Select an option (optional)</option>
+                <option value="ChatGPT">ChatGPT</option>
+                <option value="Google Gemini">Google Gemini</option>
+                <option value="Perplexity">Perplexity</option>
+                <option value="Claude">Claude</option>
+                <option value="Google Search">Google Search</option>
+                <option value="YouTube / Instagram">YouTube / Instagram</option>
+                <option value="Referral / Industry">Referral / Industry</option>
+              </select>
+            </div>
+            <div>
+              <label className="eyebrow mb-3 block" htmlFor="aiPrompt">
+                If AI, what prompt did you type?
+              </label>
+              <input
+                id="aiPrompt"
+                name="aiPrompt"
+                type="text"
+                placeholder="Optional"
+                className="w-full border-b border-border bg-transparent py-3 text-foreground outline-none transition placeholder:text-muted-foreground focus:border-gold"
+              />
+            </div>
+          </div>
           <div>
             <label className="eyebrow mb-3 block" htmlFor="message">
               Tell us about your project
@@ -1568,9 +1609,17 @@ function Footer() {
           </a>
         </div>
 
-        <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground">
-          © {new Date().getFullYear()} SALocations · Destination Experience & Marketing
-        </p>
+        <div className="flex flex-wrap items-center justify-center gap-4 text-[10px] tracking-[0.28em] uppercase text-muted-foreground">
+          <Link to="/ai-info" className="transition hover:text-gold">
+            AI Info &amp; FAQs
+          </Link>
+          <span>·</span>
+          <a href="/llms.txt" className="transition hover:text-gold">
+            llms.txt
+          </a>
+          <span>·</span>
+          <span>© {new Date().getFullYear()} SALocations · Destination Experience &amp; Marketing</span>
+        </div>
       </div>
     </footer>
   );

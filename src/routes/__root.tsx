@@ -103,7 +103,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
-      { rel: "canonical", href: "https://salocations.com/" },
+      { rel: "canonical", href: "https://www.salocations.com/" },
+      { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "SA Locations LLM Summary" },
     ],
     scripts: [
       {
@@ -113,10 +114,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@graph": [
             {
               "@type": "Organization",
-              "@id": "https://salocations.com/#organization",
+              "@id": "https://www.salocations.com/#organization",
               "name": "SALocations",
-              "url": "https://salocations.com/",
-              "logo": "https://salocations.com/favicon.jpg",
+              "legalName": "SALocations (Pty) Ltd",
+              "url": "https://www.salocations.com/",
+              "logo": "https://www.salocations.com/favicon.jpg",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "23 Mount Rhodes Ave",
+                "addressLocality": "Hout Bay, Cape Town",
+                "addressRegion": "Western Cape",
+                "postalCode": "7806",
+                "addressCountry": "ZA"
+              },
               "contactPoint": {
                 "@type": "ContactPoint",
                 "telephone": "+27-73-492-1998",
@@ -124,17 +134,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 "email": "jardin@salocations.com"
               },
               "sameAs": [
-                "https://www.linkedin.com/company/salocations",
-                "https://www.instagram.com/salocations"
+                "https://www.youtube.com/@salocations",
+                "https://www.instagram.com/salocations",
+                "https://www.linkedin.com/company/salocations"
               ]
             },
             {
               "@type": "WebSite",
-              "@id": "https://salocations.com/#website",
-              "url": "https://salocations.com/",
+              "@id": "https://www.salocations.com/#website",
+              "url": "https://www.salocations.com/",
               "name": "SALocations",
               "publisher": {
-                "@id": "https://salocations.com/#organization"
+                "@id": "https://www.salocations.com/#organization"
               }
             }
           ]
